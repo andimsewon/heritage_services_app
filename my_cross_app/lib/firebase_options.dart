@@ -1,8 +1,8 @@
 // lib/firebase_options.dart
 //
-// Firebase í”„ë¡œì íŠ¸ ìˆ˜ë™ ì—°ê²°ìš© ì„¤ì •
-// ê° í”Œë«í¼(Android / iOS / Web) ë³„ FirebaseOptions ì •ì˜
-// ì½˜ì†”ì—ì„œ ë°œê¸‰ë°›ì€ í‚¤/ID/App ID ê°’ìœ¼ë¡œ êµì²´í•´ì•¼ ì •ìƒ ë™ì‘í•¨
+// Firebase ?„ë¡œ?íŠ¸ ?˜ë™ ?°ê²°???¤ì •
+// ê°??Œë«??Android / iOS / Web) ë³?FirebaseOptions ?•ì˜
+// ì½˜ì†”?ì„œ ë°œê¸‰ë°›ì? ??ID/App ID ê°’ìœ¼ë¡?êµì²´?´ì•¼ ?•ìƒ ?™ì‘??
 
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
@@ -16,8 +16,6 @@ class DefaultFirebaseOptions {
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return android;
-      case TargetPlatform.iOS:
-        return ios;
       default:
         throw UnsupportedError(
           'DefaultFirebaseOptions are not supported for this platform.',
@@ -25,42 +23,31 @@ class DefaultFirebaseOptions {
     }
   }
 
-  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
   // Web
-  // Firebase Console â†’ Web ì•± â†’ SDK ì„¤ì •ì— ìˆëŠ” ê°’ìœ¼ë¡œ êµì²´
-  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // Firebase Console ??Web ????SDK ?¤ì •???ˆëŠ” ê°’ìœ¼ë¡?êµì²´
+  // ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: "AIzaSyA94BcM41qeRgQfV9pTxbiewSew4SiP18",
+    apiKey: "<set-via-local-config>",
     authDomain: "heritageservices-23a6c.firebaseapp.com",
     projectId: "heritageservices-23a6c",
-    storageBucket: "heritageservices-23a6c.appspot.com",
+    storageBucket: "heritageservices-23a6c.firebasestorage.app",
     messagingSenderId: "661570902154",
-    appId: "1:661570902154:web:75a9559ae8bb68bada3573",
-    measurementId: "G-0TTN855NBQ",
+    appId: "1:661570902154:web:17d16562436aa476da3573",
+    measurementId: "G-4RG8QBWDPG",
   );
 
-  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
   // Android
-  // Firebase Console â†’ Android ì•± â†’ google-services.json ë‚´ë¶€ ê°’
-  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // Firebase Console ??Android ????google-services.json ?´ë? ê°?
+  // ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: "AIzaSyA94BcM41qeRgQfV9pTxbiewSew4SiP18",
-    appId: "1:661570902154:android:bd3530926a8b42ada3573",
+    apiKey: "<set-via-local-config>",
+    appId: "1:661570902154:android:c8ebfca9b4b6c1deda3573",
     messagingSenderId: "661570902154",
     projectId: "heritageservices-23a6c",
-    storageBucket: "heritageservices-23a6c.appspot.com",
+    storageBucket: "heritageservices-23a6c.firebasestorage.app",
   );
 
-  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-  // iOS
-  // Firebase Console â†’ iOS ì•± â†’ GoogleService-Info.plist ë‚´ë¶€ ê°’
-  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-  static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: "AIzaSyA94BcM41qeRgQfV9pTxbiewSew4SiP18",
-    appId: "1:661570902154:ios:e1360ab0906e5f3eda3573",
-    messagingSenderId: "661570902154",
-    projectId: "heritageservices-23a6c",
-    storageBucket: "heritageservices-23a6c.appspot.com",
-    iosBundleId: "com.yourname.myCrossApp",
-  );
 }
+
