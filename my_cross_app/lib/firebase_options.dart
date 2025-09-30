@@ -31,7 +31,7 @@ class DefaultFirebaseOptions {
     apiKey: "<set-via-local-config>",
     authDomain: "heritageservices-23a6c.firebaseapp.com",
     projectId: "heritageservices-23a6c",
-    storageBucket: "heritageservices-23a6c.firebasestorage.app",
+    storageBucket: "heritageservices-23a6c.appspot.com", // ???˜ì •??
     messagingSenderId: "661570902154",
     appId: "1:661570902154:web:17d16562436aa476da3573",
     measurementId: "G-4RG8QBWDPG",
@@ -46,7 +46,7 @@ class DefaultFirebaseOptions {
     appId: "1:661570902154:android:c8ebfca9b4b6c1deda3573",
     messagingSenderId: "661570902154",
     projectId: "heritageservices-23a6c",
-    storageBucket: "heritageservices-23a6c.firebasestorage.app",
+    storageBucket: "heritageservices-23a6c.appspot.com", // ???˜ì •??
   );
 }
 
