@@ -31,7 +31,7 @@ class DefaultFirebaseOptions {
     apiKey: "<set-via-local-config>",
     authDomain: "heritageservices-23a6c.firebaseapp.com",
     projectId: "heritageservices-23a6c",
-    storageBucket: "heritageservices-23a6c.appspot.com", // ???˜ì •??
+    storageBucket: "heritageservices-23a6c.firebasestorage.app", // ???¹ìš© ?¬ë°”ë¥?storageBucket
     messagingSenderId: "661570902154",
     appId: "1:661570902154:web:17d16562436aa476da3573",
     measurementId: "G-4RG8QBWDPG",
