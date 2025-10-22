@@ -22,7 +22,7 @@
   
   <!-- ?¹ì—???Œì¼ ?…ë¡œ?œë? ?„í•œ ì¶”ê? ë©”í? ?œê·¸ -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://firebaseapp.com https://firebasestorage.app https://*.googleapis.com https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src *; img-src * data: blob:; media-src * data: blob:; connect-src *; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; font-src * data:; script-src-elem * 'unsafe-inline' 'unsafe-eval';">
   
   <!-- ?œìŠ¤???°íŠ¸ ?¬ìš©?¼ë¡œ ?°íŠ¸ ë¡œë”© ?¤ë¥˜ ë°©ì? -->
   <style>
@@ -49,13 +49,12 @@
   <title>Heritage Services App</title>
   <link rel="manifest" href="manifest.json">
   
-  <!-- Firebase SDK -->
+  <!-- Firebase SDK (Analytics ?œê±°) -->
   <script type="module">
     // Import the functions you need from the SDKs you need
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
     import { getFirestore } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
     import { getStorage } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js";
 
     // Your web app's Firebase configuration
     const firebaseConfig = {
@@ -64,15 +63,13 @@
       projectId: "heritageservices-23a6c",
       storageBucket: "heritageservices-23a6c.firebasestorage.app",
       messagingSenderId: "661570902154",
-      appId: "1:661570902154:web:17d16562436aa476da3573",
-      measurementId: "G-4RG8QBWDPG"
+      appId: "1:661570902154:web:17d16562436aa476da3573"
     };
 
-    // Initialize Firebase
+    // Initialize Firebase (Analytics ?œê±°)
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const storage = getStorage(app);
-    const analytics = getAnalytics(app);
   </script>
   <!-- ??ê¸°ì¡´ Flutter ?œë¹„???Œì»¤ê°€ ?´ì „ ë°°í¬ë¥?ìºì‹œ?˜ì? ?Šë„ë¡?ê°•ì œë¡??´ì œ -->
   <script>
