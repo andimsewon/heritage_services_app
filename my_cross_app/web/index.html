@@ -74,6 +74,20 @@
     const storage = getStorage(app);
     const analytics = getAnalytics(app);
   </script>
+  <!-- ??ê¸°ì¡´ Flutter ?œë¹„???Œì»¤ê°€ ?´ì „ ë°°í¬ë¥?ìºì‹œ?˜ì? ?Šë„ë¡?ê°•ì œë¡??´ì œ -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations()
+        .then((registrations) => {
+          registrations.forEach((registration) => {
+            registration.unregister().catch((err) => {
+              console.warn('Service worker unregister failed:', err);
+            });
+          });
+        })
+        .catch((err) => console.warn('Service worker lookup failed:', err));
+    }
+  </script>
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>
