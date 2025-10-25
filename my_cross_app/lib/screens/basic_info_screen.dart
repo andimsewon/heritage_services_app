@@ -276,7 +276,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
       backgroundColor: const Color(0xfff8f9fb),
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: const Color(0xff2E3B55),
+        backgroundColor: const Color(0xFF2F3E46),
         centerTitle: true,
         title: Text(
           _name.isEmpty ? '기본개요' : _name,
@@ -298,7 +298,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
             icon: const Icon(Icons.history, size: 22),
             label: const Text('기존이력 확인'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xff294A76),
+              backgroundColor: const Color(0xFF4C8BF5),
               foregroundColor: Colors.white,
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
@@ -314,9 +314,13 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
           const SizedBox(width: 8),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+      body: Stack(
         children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 80),
+            child: ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+              children: [
           // ① 기본개요 섹션
           const Text(
             '기본개요',
@@ -417,7 +421,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                   icon: const Icon(Icons.add_a_photo, size: 18),
                   label: const Text('사진 등록'),
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xff4a6fa5),
+                    backgroundColor: const Color(0xFF4C8BF5),
                     foregroundColor: Colors.white,
                   ),
                 ),
@@ -482,7 +486,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                   icon: const Icon(Icons.add, size: 18),
                   label: const Text('조사 등록'),
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xff466b8a),
+                    backgroundColor: const Color(0xFF4C8BF5),
                     foregroundColor: Colors.white,
                   ),
                 ),
@@ -502,7 +506,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                   icon: const Icon(Icons.assignment, size: 18),
                   label: const Text('심화조사'),
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xff5939a7),
+                    backgroundColor: const Color(0xFF4C8BF5),
                     foregroundColor: Colors.white,
                   ),
                 ),
@@ -569,6 +573,109 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                   },
                 );
               },
+            ),
+          ),
+
+          const SizedBox(height: 28),
+
+          // ───── 조사자 의견
+          const Text(
+            '조사자 의견',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            maxLines: 3,
+            decoration: InputDecoration(
+              hintText: '조사자의 의견을 입력하세요',
+              filled: true,
+              fillColor: Colors.white,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(color: Colors.grey.shade300),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 28),
+
+          // ───── 조사자 종합의견
+          const Text(
+            '조사자 종합의견',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            maxLines: 6,
+            decoration: InputDecoration(
+              hintText: '조사자의 종합 의견을 입력하세요',
+              filled: true,
+              fillColor: Colors.white,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(color: Colors.grey.shade300),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 120), // 하단 버튼 공간 확보
+              ],
+            ),
+          ),
+
+          // ───── 하단 고정 버튼
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.1),
+                    blurRadius: 6,
+                  ),
+                ],
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  OutlinedButton(
+                    onPressed: () {
+                      // TODO: 수정 모드 토글
+                    },
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(color: const Color(0xFF2F3E46)),
+                      foregroundColor: const Color(0xFF2F3E46),
+                      padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: const Text('수정'),
+                  ),
+                  const SizedBox(width: 12),
+                  ElevatedButton(
+                    onPressed: () {
+                      // TODO: 저장 기능
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('변경사항이 저장되었습니다')),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF4C8BF5),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: const Text('저장'),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
@@ -2360,120 +2467,810 @@ class _DamageDetectionDialogState extends State<DamageDetectionDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      insetPadding: const EdgeInsets.all(20),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      insetPadding: const EdgeInsets.all(16),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 820, maxHeight: 760),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Text(
-                  '손상부 조사',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 20),
-
-                ElevatedButton.icon(
-                  onPressed: _loading ? null : _pickImageAndDetect,
-                  icon: const Icon(Icons.camera_alt),
-                  label: const Text('사진 촬영 또는 업로드'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue.shade700,
-                    foregroundColor: Colors.white,
-                    minimumSize: const Size(200, 44),
+        constraints: const BoxConstraints(maxWidth: 900, maxHeight: 800),
+        child: Column(
+          children: [
+            // 헤더
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: const Color(0xFF2F3E46),
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.assignment, color: Colors.white, size: 24),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      '손상부 조사',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 16),
+                  IconButton(
+                    onPressed: () => Navigator.pop(context),
+                    icon: Icon(Icons.close, color: Colors.white),
+                  ),
+                ],
+              ),
+            ),
 
-                _buildPreview(),
-                const SizedBox(height: 20),
-
-                if (_imageBytes != null) _buildAiSection(),
-                const SizedBox(height: 24),
-
-                const Divider(),
-                const SizedBox(height: 12),
-                const Text(
-                  '조사 정보 입력',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                ),
-                const SizedBox(height: 12),
-                _infoField('손상 위치', _locationController, hint: '예: 남향 2번 평주'),
-                _infoField('손상 부위', _partController, hint: '예: 기둥 - 상부'),
-                Row(
+            // 메인 스크롤 영역
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
-                      child: _infoField(
-                        '온도(℃)',
-                        _temperatureController,
-                        hint: '예: 23',
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _infoField(
-                        '습도(%)',
-                        _humidityController,
-                        hint: '예: 55',
-                      ),
-                    ),
+                    // 1️⃣ 사진 비교 섹션
+                    _buildPhotoComparisonSection(),
+                    const SizedBox(height: 20),
+
+                    // 2️⃣ 손상 감지 결과 (사진이 있을 때만)
+                    if (_imageBytes != null && _detections.isNotEmpty)
+                      _buildDetectionResultSection(),
+                    if (_imageBytes != null && _detections.isNotEmpty)
+                      const SizedBox(height: 20),
+
+                    // 3️⃣ 손상 정보 입력
+                    _buildInfoInputSection(),
+                    const SizedBox(height: 20),
+
+                    // 4️⃣ 손상 분류
+                    _buildDamageClassificationSection(),
+                    const SizedBox(height: 20),
+
+                    // 5️⃣ 손상 등급
+                    _buildGradeSection(),
+                    const SizedBox(height: 20),
+
+                    // 6️⃣ 조사자 의견
+                    _buildOpinionSection(),
                   ],
                 ),
-                const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                  value: _severityGrade,
-                  decoration: const InputDecoration(
-                    labelText: '심각도 (A~F)',
-                    border: OutlineInputBorder(),
-                  ),
-                  items: const ['A', 'B', 'C', 'D', 'E', 'F']
-                      .map((g) => DropdownMenuItem(value: g, child: Text(g)))
-                      .toList(),
-                  onChanged: (val) {
-                    if (val != null) setState(() => _severityGrade = val);
-                  },
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: _opinionController,
-                  decoration: const InputDecoration(
-                    labelText: '조사자 의견',
-                    border: OutlineInputBorder(),
-                  ),
-                  maxLines: 3,
-                ),
+              ),
+            ),
 
-                const SizedBox(height: 24),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    ElevatedButton(
-                      onPressed: _loading ? null : _handleSave,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue.shade700,
-                        foregroundColor: Colors.white,
-                        minimumSize: const Size(120, 44),
+            // 하단 고정 버튼
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border(top: BorderSide(color: const Color(0xFFDEE2E6))),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  OutlinedButton(
+                    onPressed: () => Navigator.pop(context),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF4C8BF5),
+                      side: const BorderSide(color: Color(0xFF4C8BF5)),
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Text('저장'),
+                    ),
+                    child: const Text('취소'),
+                  ),
+                  const SizedBox(width: 12),
+                  ElevatedButton(
+                    onPressed: _loading ? null : _handleSave,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF4C8BF5),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: _loading
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Text('저장'),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ═══════════════════════════════════════════════════════════════
+  // Section Builders
+  // ═══════════════════════════════════════════════════════════════
+
+  Widget _buildPhotoComparisonSection() {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFDEE2E6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF1F3F5),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.photo_camera, size: 20, color: const Color(0xFF212529)),
+                const SizedBox(width: 8),
+                Text(
+                  '사진 비교',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF212529),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Text(
+                            '전년도 조사 사진',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              color: const Color(0xFF6C757D),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Container(
+                            height: 180,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFAFAFA),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: const Color(0xFFDEE2E6)),
+                            ),
+                            child: Center(
+                              child: Icon(
+                                Icons.image_outlined,
+                                size: 48,
+                                color: const Color(0xFF94A3B8),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                     const SizedBox(width: 16),
-                    OutlinedButton(
-                      onPressed: () => Navigator.pop(context),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(120, 44),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Text(
+                            '이번 조사 사진',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              color: const Color(0xFF6C757D),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          GestureDetector(
+                            onTap: _loading ? null : _pickImageAndDetect,
+                            child: Container(
+                              height: 180,
+                              decoration: BoxDecoration(
+                                color: _imageBytes == null
+                                    ? const Color(0xFFFAFAFA)
+                                    : Colors.black,
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(
+                                  color: _imageBytes == null
+                                      ? const Color(0xFFDEE2E6)
+                                      : const Color(0xFF4C8BF5),
+                                  width: 2,
+                                ),
+                              ),
+                              child: _imageBytes == null
+                                  ? Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Icon(
+                                          Icons.add_photo_alternate,
+                                          size: 48,
+                                          color: const Color(0xFF4C8BF5),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          '사진 촬영/업로드',
+                                          style: TextStyle(
+                                            color: const Color(0xFF4C8BF5),
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                  : Stack(
+                                      fit: StackFit.expand,
+                                      children: [
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.circular(6),
+                                          child: Image.memory(
+                                            _imageBytes!,
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                        if (_loading)
+                                          Container(
+                                            decoration: BoxDecoration(
+                                              color: Colors.black.withValues(alpha: 0.5),
+                                              borderRadius: BorderRadius.circular(6),
+                                            ),
+                                            child: const Center(
+                                              child: CircularProgressIndicator(),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                            ),
+                          ),
+                        ],
                       ),
-                      child: const Text('취소'),
                     ),
                   ],
                 ),
               ],
             ),
           ),
-        ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDetectionResultSection() {
+    // Group detections by label and count
+    final Map<String, int> labelCounts = {};
+    for (final det in _detections) {
+      final label = det['label'] as String? ?? '미분류';
+      labelCounts[label] = (labelCounts[label] ?? 0) + 1;
+    }
+
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFDEE2E6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF1F3F5),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.auto_awesome, size: 20, color: const Color(0xFF212529)),
+                const SizedBox(width: 8),
+                Text(
+                  'AI 손상 감지 결과',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF212529),
+                  ),
+                ),
+                const Spacer(),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF3B82F6),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    '총 ${_detections.length}개 감지',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: labelCounts.entries.map((entry) {
+                final label = entry.key;
+                final count = entry.value;
+                Color chipColor;
+
+                // Assign colors based on damage type
+                if (label.contains('균열') || label.contains('crack')) {
+                  chipColor = const Color(0xFFEF4444);
+                } else if (label.contains('박락') || label.contains('박리')) {
+                  chipColor = const Color(0xFFF59E0B);
+                } else if (label.contains('변색') || label.contains('오염')) {
+                  chipColor = const Color(0xFF3B82F6);
+                } else {
+                  chipColor = const Color(0xFF4C8BF5);
+                }
+
+                return Chip(
+                  avatar: CircleAvatar(
+                    backgroundColor: chipColor,
+                    child: Text(
+                      count.toString(),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  label: Text(label),
+                  backgroundColor: chipColor.withValues(alpha: 0.1),
+                  side: BorderSide(color: chipColor),
+                );
+              }).toList(),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInfoInputSection() {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFDEE2E6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF1F3F5),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.edit_note, size: 20, color: const Color(0xFF212529)),
+                const SizedBox(width: 8),
+                Text(
+                  '손상 정보 입력',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF212529),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                TextFormField(
+                  controller: _locationController,
+                  decoration: InputDecoration(
+                    labelText: '손상 위치',
+                    hintText: '예: 남향 2번 평주',
+                    prefixIcon: Icon(Icons.location_on, color: const Color(0xFF4C8BF5)),
+                    border: const OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _partController,
+                  decoration: InputDecoration(
+                    labelText: '손상 부위',
+                    hintText: '예: 기둥 - 상부',
+                    prefixIcon: Icon(Icons.build, color: const Color(0xFF4C8BF5)),
+                    border: const OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextFormField(
+                        controller: _temperatureController,
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          labelText: '온도(℃)',
+                          hintText: '예: 23',
+                          prefixIcon: Icon(Icons.thermostat, color: const Color(0xFF4C8BF5)),
+                          border: const OutlineInputBorder(),
+                          isDense: true,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: TextFormField(
+                        controller: _humidityController,
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          labelText: '습도(%)',
+                          hintText: '예: 55',
+                          prefixIcon: Icon(Icons.water_drop, color: const Color(0xFF4C8BF5)),
+                          border: const OutlineInputBorder(),
+                          isDense: true,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDamageClassificationSection() {
+    // Extract unique damage types from detections
+    final Set<String> damageTypes = {};
+    for (final det in _detections) {
+      final label = det['label'] as String? ?? '';
+      if (label.contains('균열') || label.contains('crack')) {
+        damageTypes.add('구조적 손상');
+      }
+      if (label.contains('박락') || label.contains('박리') || label.contains('탈락')) {
+        damageTypes.add('물리적 손상');
+      }
+      if (label.contains('변색') || label.contains('오염') || label.contains('생물')) {
+        damageTypes.add('생물·화학적 손상');
+      }
+    }
+
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFDEE2E6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF1F3F5),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.category, size: 20, color: const Color(0xFF212529)),
+                const SizedBox(width: 8),
+                Text(
+                  '손상 분류',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF212529),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (damageTypes.isEmpty)
+                  Text(
+                    '손상 감지 결과에서 분류 정보를 추출할 수 없습니다.',
+                    style: TextStyle(color: const Color(0xFF6C757D)),
+                  )
+                else
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      _buildClassificationChip(
+                        '구조적 손상',
+                        '균열, 파손 등',
+                        damageTypes.contains('구조적 손상'),
+                        const Color(0xFFEF4444),
+                      ),
+                      _buildClassificationChip(
+                        '물리적 손상',
+                        '박락, 박리 등',
+                        damageTypes.contains('물리적 손상'),
+                        const Color(0xFFF59E0B),
+                      ),
+                      _buildClassificationChip(
+                        '생물·화학적 손상',
+                        '변색, 오염 등',
+                        damageTypes.contains('생물·화학적 손상'),
+                        const Color(0xFF3B82F6),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildClassificationChip(String title, String subtitle, bool isActive, Color color) {
+    return FilterChip(
+      label: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              color: isActive ? color : const Color(0xFF212529),
+            ),
+          ),
+          Text(
+            subtitle,
+            style: TextStyle(
+              fontSize: 11,
+              color: isActive ? color.withValues(alpha: 0.8) : const Color(0xFF6C757D),
+            ),
+          ),
+        ],
+      ),
+      selected: isActive,
+      selectedColor: color.withValues(alpha: 0.2),
+      checkmarkColor: color,
+      side: BorderSide(
+        color: isActive ? color : const Color(0xFFDEE2E6),
+        width: isActive ? 2 : 1,
+      ),
+      onSelected: (_) {
+        // Read-only for now, just shows detected types
+      },
+    );
+  }
+
+  Widget _buildGradeSection() {
+    final grades = ['A', 'B', 'C', 'D', 'E', 'F'];
+    final gradeColors = {
+      'A': const Color(0xFF10B981),
+      'B': const Color(0xFF3B82F6),
+      'C': const Color(0xFFF59E0B),
+      'D': const Color(0xFFEF4444),
+      'E': const Color(0xFFEF4444),
+      'F': const Color(0xFFEF4444),
+    };
+    final gradeDescriptions = {
+      'A': '양호',
+      'B': '경미한 손상',
+      'C': '보통 손상',
+      'D': '심각한 손상',
+      'E': '매우 심각',
+      'F': '위험',
+    };
+
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFDEE2E6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF1F3F5),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.grade, size: 20, color: const Color(0xFF212529)),
+                const SizedBox(width: 8),
+                Text(
+                  '손상 등급',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF212529),
+                  ),
+                ),
+                if (_autoGrade != null) ...[
+                  const Spacer(),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: gradeColors[_autoGrade] ?? const Color(0xFF4C8BF5),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      'AI 추천: $_autoGrade',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: grades.map((grade) {
+                    final isSelected = _severityGrade == grade;
+                    final color = gradeColors[grade] ?? const Color(0xFF4C8BF5);
+
+                    return InkWell(
+                      onTap: () => setState(() => _severityGrade = grade),
+                      borderRadius: BorderRadius.circular(8),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        decoration: BoxDecoration(
+                          color: isSelected ? color.withValues(alpha: 0.15) : Colors.white,
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: isSelected ? color : const Color(0xFFDEE2E6),
+                            width: isSelected ? 2 : 1,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Radio<String>(
+                              value: grade,
+                              groupValue: _severityGrade,
+                              onChanged: (val) {
+                                if (val != null) setState(() => _severityGrade = val);
+                              },
+                              activeColor: color,
+                            ),
+                            const SizedBox(width: 4),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  grade,
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                    color: isSelected ? color : const Color(0xFF212529),
+                                  ),
+                                ),
+                                Text(
+                                  gradeDescriptions[grade] ?? '',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: isSelected ? color.withValues(alpha: 0.8) : const Color(0xFF6C757D),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+                if (_autoExplanation != null) ...[
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE7F1FF),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: const Color(0xFF4C8BF5).withValues(alpha: 0.3)),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.lightbulb_outline, size: 20, color: const Color(0xFF4C8BF5)),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            _autoExplanation!,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: const Color(0xFF212529),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildOpinionSection() {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFDEE2E6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF1F3F5),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.rate_review, size: 20, color: const Color(0xFF212529)),
+                const SizedBox(width: 8),
+                Text(
+                  '조사자 의견',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF212529),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: TextFormField(
+              controller: _opinionController,
+              maxLines: 5,
+              decoration: InputDecoration(
+                hintText: '손상 상태에 대한 의견이나 추가 조치 사항을 입력하세요...',
+                border: const OutlineInputBorder(),
+                filled: true,
+                fillColor: Colors.white,
+                contentPadding: const EdgeInsets.all(12),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
