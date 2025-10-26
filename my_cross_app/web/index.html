@@ -19,21 +19,65 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="A new Flutter project.">
-  
+
+  <!-- ?”¥ ìºì‹œ ?„ì „ ë¬´íš¨??(ë¸Œë¼?°ì? ê°•ì œ ë¦¬ë¡œ?? -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
   <!-- ?¹ì—???Œì¼ ?…ë¡œ?œë? ?„í•œ ì¶”ê? ë©”í? ?œê·¸ -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ??ë·°í¬??ê³ ì • (Flutter Web ë¦¬ì‚¬?´ì¦ˆ ë²„ê·¸ ë°©ì?) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta http-equiv="Content-Security-Policy" content="default-src *; img-src * data: blob:; media-src * data: blob:; connect-src *; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; font-src * data:; script-src-elem * 'unsafe-inline' 'unsafe-eval';">
   
   <!-- ?œìŠ¤???°íŠ¸ ?¬ìš©?¼ë¡œ ?°íŠ¸ ë¡œë”© ?¤ë¥˜ ë°©ì? -->
   <style>
-    /* ?°íŠ¸ ë¡œë”© ?¤ë¥˜ ë°©ì?ë¥??„í•´ ?œìŠ¤???°íŠ¸ë§??¬ìš© */
+    /* ?”¥ ?”ë©´ ?¬ê¸° 100% ê°•ì œ ?ìš© */
+    html {
+      height: 100% !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      height: 100% !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: auto !important;
+      background-color: #f5f7fa !important;
+      position: relative !important;
     }
-    
+
     /* Flutter ?¹ì—???°íŠ¸ ë¡œë”© ?¤ë¥˜ ë°©ì? */
     * {
       font-family: inherit;
+    }
+
+    /* ??Flutter ë£¨íŠ¸ ?”ì†Œ??100% ?¬ê¸° ê°•ì œ */
+    flt-glass-pane, flt-scene-host, flt-platform-view, flutter-view {
+      width: 100% !important;
+      height: 100% !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      overflow: visible !important;
+    }
+
+    /* Flutter ??ì»¨í…Œ?´ë„ˆ */
+    #flutter-container {
+      width: 100% !important;
+      height: 100% !important;
     }
   </style>
 
@@ -71,23 +115,92 @@
     const db = getFirestore(app);
     const storage = getStorage(app);
   </script>
-  <!-- ??ê¸°ì¡´ Flutter ?œë¹„???Œì»¤ê°€ ?´ì „ ë°°í¬ë¥?ìºì‹œ?˜ì? ?Šë„ë¡?ê°•ì œë¡??´ì œ -->
+  <!-- ??Service Worker ?„ì „ ë¹„í™œ?±í™” (HTTP ?˜ê²½ ì§€?? -->
   <script>
+    console.log('?”¥ ìºì‹œ ?´ë¦¬???œì‘...');
+
+    // 1. ê¸°ì¡´ Service Worker ëª¨ë‘ ?œê±°
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations()
         .then((registrations) => {
+          if (registrations.length > 0) {
+            console.log(`?—‘ï¸?${registrations.length}ê°?Service Worker ?? œ ì¤?..`);
+          }
           registrations.forEach((registration) => {
-            registration.unregister().catch((err) => {
-              console.warn('Service worker unregister failed:', err);
-            });
+            registration.unregister()
+              .then(() => console.log('??Service Worker ?? œ??))
+              .catch((err) => console.warn('? ï¸ Service worker unregister failed:', err));
           });
         })
         .catch((err) => console.warn('Service worker lookup failed:', err));
     }
+
+    // 1-1. ëª¨ë“  ìºì‹œ ?¤í† ë¦¬ì? ?? œ (CanvasKit wasm ìºì‹œ ?¬í•¨)
+    if ('caches' in window) {
+      caches.keys().then(cacheNames => {
+        if (cacheNames.length > 0) {
+          console.log(`?—‘ï¸?${cacheNames.length}ê°?ìºì‹œ ?? œ ì¤?..`);
+          return Promise.all(
+            cacheNames.map(cacheName => {
+              console.log(`  - ?? œ: ${cacheName}`);
+              return caches.delete(cacheName);
+            })
+          );
+        }
+      }).then(() => {
+        console.log('??ëª¨ë“  ìºì‹œ ?? œ ?„ë£Œ');
+      }).catch(err => console.warn('? ï¸ ìºì‹œ ?? œ ?¤íŒ¨:', err));
+    }
+
+    // 2. Service Worker API ?ì²´ë¥?ë¬´ë ¥??(ê°•ì œ ë¹„í™œ?±í™”)
+    if ('serviceWorker' in navigator) {
+      Object.defineProperty(navigator, 'serviceWorker', {
+        get: function() {
+          console.log('Service Worker API blocked for HTTP environment');
+          return undefined;
+        }
+      });
+    }
+
+    // 3. Flutter ?¤ì •?¼ë¡œ Service Worker ë¹„í™œ?±í™” + HTML ?Œë”??ê°•ì œ
+    window.flutterConfiguration = {
+      serviceWorkerVersion: null,
+      // ??CanvasKit ?€??HTML ?Œë”???¬ìš© (HTTP ?˜ê²½ ?¸í™˜)
+      renderer: "html",
+    };
+
+    // 4. ???ˆë„??ë¦¬ì‚¬?´ì¦ˆ ê°ì? ??ê°•ì œ ?¬ë¹Œ??(Flutter Web viewport ë²„ê·¸ ë°©ì?)
+    window.addEventListener('resize', function() {
+      const html = document.documentElement;
+      html.style.height = window.innerHeight + 'px';
+      html.style.width = window.innerWidth + 'px';
+      console.log(`?“ Window resized: ${window.innerWidth}x${window.innerHeight}`);
+      window.dispatchEvent(new Event('flutter-resize'));
+    });
+
+    // ì´ˆê¸° ë¡œë“œ ?œì—????ë²??¤í–‰
+    window.addEventListener('load', function() {
+      const html = document.documentElement;
+      html.style.height = window.innerHeight + 'px';
+      html.style.width = window.innerWidth + 'px';
+      console.log(`?“ Initial size: ${window.innerWidth}x${window.innerHeight}`);
+      window.dispatchEvent(new Event('flutter-resize'));
+    });
   </script>
 </head>
 <body>
-  <script src="flutter_bootstrap.js" async></script>
+  <!-- ??HTML ?Œë”??ê°•ì œ ?¤ì • (flutter_bootstrap.js ë¡œë“œ ?„ì— ?¤í–‰) -->
+  <script>
+    // ?”¥ CanvasKit ?„ì „ ì°¨ë‹¨ - HTML ?Œë”?¬ë§Œ ?¬ìš©
+    if (!window.flutterConfiguration) {
+      window.flutterConfiguration = {};
+    }
+    window.flutterConfiguration.renderer = "html";
+    window.flutterConfiguration.canvasKitBaseUrl = null;  // CanvasKit ë¡œë“œ ì°¨ë‹¨
+    console.log('?”’ Forced HTML renderer, CanvasKit blocked');
+  </script>
+  <!-- ??HTML ?Œë”??ëª…ì‹œ??ì§€??(CanvasKit WebGL ì¶©ëŒ ë°©ì?) -->
+  <script src="flutter_bootstrap.js" data-renderer="html"></script>
 </body>
 </html>
 
