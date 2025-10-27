@@ -27,8 +27,9 @@
   <meta http-equiv="Expires" content="0">
 
   <!-- ?¹ì—???Œì¼ ?…ë¡œ?œë? ?„í•œ ì¶”ê? ë©”í? ?œê·¸ -->
-  <!-- ??ë·°í¬???¤ì • (?”ë©´ ë°°ìœ¨ 100% ì§€?? -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <!-- ??ë·°í¬???¤ì • (CanvasKit ?Œë”?¬ìš©) -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy"
     content="default-src *; img-src * data: blob:; media-src * data: blob:; connect-src *; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; font-src * data:; script-src-elem * 'unsafe-inline' 'unsafe-eval';">
 
@@ -70,7 +71,7 @@
       font-family: inherit;
     }
 
-    /* ??Flutter ë£¨íŠ¸ ?”ì†Œ??100% ?¬ê¸° ê°•ì œ (??ê°•ë ¥???¤ì •) */
+    /* ??CanvasKit ?Œë”?¬ìš© Flutter ë£¨íŠ¸ ?”ì†Œ???¬ê¸° ?¤ì • */
     flt-glass-pane,
     flt-scene-host,
     flt-platform-view,
@@ -87,6 +88,13 @@
       min-width: 100vw !important;
       max-width: none !important;
       max-height: none !important;
+    }
+
+    /* CanvasKit ìº”ë²„???”ì†Œ ìµœì ??*/
+    canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block !important;
     }
 
     /* Flutter ??ì»¨í…Œ?´ë„ˆ (ìµœë???ê°•ë ¥???¤ì •) */
@@ -126,6 +134,177 @@
     flt-platform-view[style*="height"] {
       width: 100vw !important;
       height: 100vh !important;
+    }
+
+    /* ?”¥ ?”ë©´ ë°°ìœ¨ ë¬¸ì œ ?„ì „ ?´ê²°???„í•œ ê°•ë ¥??CSS */
+    * {
+      box-sizing: border-box !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* ë£¨íŠ¸ ?”ì†Œ ê°•ì œ ?¤ì • */
+    html,
+    body {
+      width: 100vw !important;
+      height: 100vh !important;
+      min-width: 100vw !important;
+      min-height: 100vh !important;
+      max-width: 100vw !important;
+      max-height: 100vh !important;
+      overflow: hidden !important;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* Flutter ì»¨í…Œ?´ë„ˆ ê°•ì œ ?¤ì • */
+    #flutter-container {
+      width: 100vw !important;
+      height: 100vh !important;
+      min-width: 100vw !important;
+      min-height: 100vh !important;
+      max-width: 100vw !important;
+      max-height: 100vh !important;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      overflow: hidden !important;
+      z-index: 1 !important;
+    }
+
+    /* ëª¨ë“  Flutter ?”ì†Œ ê°•ì œ ?¤ì • */
+    flutter-view,
+    flt-glass-pane,
+    flt-scene-host,
+    flt-platform-view {
+      width: 100vw !important;
+      height: 100vh !important;
+      min-width: 100vw !important;
+      min-height: 100vh !important;
+      max-width: 100vw !important;
+      max-height: 100vh !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      overflow: hidden !important;
+      transform: scale(1) !important;
+      transform-origin: top left !important;
+    }
+
+    /* CanvasKit ìº”ë²„??ê°•ì œ ?¤ì • */
+    canvas {
+      width: 100vw !important;
+      height: 100vh !important;
+      min-width: 100vw !important;
+      min-height: 100vh !important;
+      max-width: 100vw !important;
+      max-height: 100vh !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      display: block !important;
+      outline: none !important;
+      border: none !important;
+    }
+
+    /* ëª¨ë“  ?”ë©´ ?¬ê¸°?€ ë°°ìœ¨?ì„œ ?‘ë™?˜ë„ë¡?ê°•ì œ */
+    @media screen {
+
+      html,
+      body,
+      #flutter-container,
+      flutter-view,
+      flt-glass-pane,
+      flt-scene-host,
+      flt-platform-view,
+      canvas {
+        width: 100vw !important;
+        height: 100vh !important;
+        min-width: 100vw !important;
+        min-height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+      }
+    }
+
+    /* ?”ë©´ ë°°ìœ¨ 100%?ì„œ???•ìƒ ?‘ë™?˜ë„ë¡?ê°•ì œ ?¤ì • */
+    @media screen and (min-resolution: 96dpi) {
+
+      html,
+      body,
+      #flutter-container,
+      flutter-view,
+      flt-glass-pane,
+      flt-scene-host,
+      flt-platform-view,
+      canvas {
+        width: 100vw !important;
+        height: 100vh !important;
+        transform: scale(1) !important;
+        transform-origin: top left !important;
+      }
+    }
+
+    /* ê³ í•´?ë„ ?”ë©´ ?€??*/
+    @media screen and (min-resolution: 192dpi) {
+
+      html,
+      body,
+      #flutter-container,
+      flutter-view,
+      flt-glass-pane,
+      flt-scene-host,
+      flt-platform-view,
+      canvas {
+        width: 100vw !important;
+        height: 100vh !important;
+        transform: scale(1) !important;
+        transform-origin: top left !important;
+      }
+    }
+
+    /* ëª¨ë“  ê°€?¥í•œ Flutter ?”ì†Œ??ë°˜ì‘???ìš© */
+    flutter-view>*,
+    flt-glass-pane>*,
+    flt-scene-host>*,
+    flt-platform-view>* {
+      width: 100% !important;
+      height: 100% !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+    }
+
+    /* ?¤í¬ë¡¤ë°” ?„ì „ ?œê±° */
+    ::-webkit-scrollbar {
+      width: 0px !important;
+      height: 0px !important;
+      background: transparent !important;
+    }
+
+    /* ëª¨ë“  ?”ì†Œ???¤í¬ë¡??œê±° */
+    * {
+      overflow: hidden !important;
+    }
+
+    /* Flutter ?±ë§Œ ?¤í¬ë¡??ˆìš© */
+    #flutter-container,
+    flutter-view,
+    flt-glass-pane,
+    flt-scene-host,
+    flt-platform-view {
+      overflow: auto !important;
     }
   </style>
 
@@ -225,105 +404,146 @@
       });
     }
 
-    // 3. Flutter ?¤ì •?¼ë¡œ Service Worker ë¹„í™œ?±í™” + HTML ?Œë”??ê°•ì œ
+    // 3. Flutter ?¤ì •?¼ë¡œ Service Worker ë¹„í™œ?±í™” + CanvasKit ?Œë”???¬ìš©
     window.flutterConfiguration = {
       serviceWorkerVersion: null,
-      // ??CanvasKit ?€??HTML ?Œë”???¬ìš© (HTTP ?˜ê²½ ?¸í™˜)
-      renderer: "html",
+      // ??CanvasKit ?Œë”???¬ìš© (???ˆì •?ì¸ ?Œë”ë§?
+      renderer: "canvaskit",
     };
 
-    // 4. ???ˆë„??ë¦¬ì‚¬?´ì¦ˆ ê°ì? ??ê°•ì œ ?¬ë¹Œ??(Flutter Web viewport ë²„ê·¸ ë°©ì?)
-    window.addEventListener('resize', function () {
-      // ?¸ë¼???¤í????œê±°?˜ê³  CSS ê·œì¹™???ìš©?˜ë„ë¡???
-      const html = document.documentElement;
-      const flutterView = document.querySelector('flutter-view');
+    // 4. ??ê¸°ì¡´ ë¦¬ì‚¬?´ì¦ˆ ?´ë²¤?¸ëŠ” ?ˆë¡œ??ê°•ë ¥???œìŠ¤?œìœ¼ë¡??€ì²´ë¨
 
-      // HTMLê³?Flutter ë·°ì˜ ?¸ë¼???¤í????œê±°
-      html.style.removeProperty('height');
-      html.style.removeProperty('width');
-      if (flutterView) {
-        flutterView.style.removeProperty('height');
-        flutterView.style.removeProperty('width');
+    // ?”¥ ë°˜ì‘????ë¬¸ì œ ?„ì „ ?´ê²°???„í•œ ê°•ë ¥???¨ìˆ˜
+    function forceResponsiveSize() {
+      const html = document.documentElement;
+      const body = document.body;
+      const flutterContainer = document.getElementById('flutter-container');
+      const flutterView = document.querySelector('flutter-view');
+      const glassPane = document.querySelector('flt-glass-pane');
+      const sceneHost = document.querySelector('flt-scene-host');
+      const platformView = document.querySelector('flt-platform-view');
+      const canvas = document.querySelector('canvas');
+
+      // ëª¨ë“  ?”ì†Œ??ê°•ì œë¡?100% ?¬ê¸° ?ìš©
+      const elements = [html, body, flutterContainer, flutterView, glassPane, sceneHost, platformView, canvas];
+
+      elements.forEach(element => {
+        if (element) {
+          // ê¸°ë³¸ ?¬ê¸° ?¤ì •
+          element.style.setProperty('width', '100vw', 'important');
+          element.style.setProperty('height', '100vh', 'important');
+          element.style.setProperty('min-width', '100vw', 'important');
+          element.style.setProperty('min-height', '100vh', 'important');
+          element.style.setProperty('max-width', '100vw', 'important');
+          element.style.setProperty('max-height', '100vh', 'important');
+
+          // ?„ì¹˜ ?¤ì •
+          element.style.setProperty('position', 'absolute', 'important');
+          element.style.setProperty('top', '0', 'important');
+          element.style.setProperty('left', '0', 'important');
+          element.style.setProperty('right', '0', 'important');
+          element.style.setProperty('bottom', '0', 'important');
+
+          // ë³€???¤ì •
+          element.style.setProperty('transform', 'scale(1)', 'important');
+          element.style.setProperty('transform-origin', 'top left', 'important');
+
+          // ?¤ë²„?Œë¡œ???¤ì •
+          element.style.setProperty('overflow', 'hidden', 'important');
+
+          // ë§ˆì§„/?¨ë”© ?œê±°
+          element.style.setProperty('margin', '0', 'important');
+          element.style.setProperty('padding', '0', 'important');
+        }
+      });
+
+      // CanvasKit ìº”ë²„???¹ë³„ ì²˜ë¦¬
+      if (canvas) {
+        canvas.style.setProperty('display', 'block', 'important');
+        canvas.style.setProperty('outline', 'none', 'important');
+        canvas.style.setProperty('border', 'none', 'important');
+        canvas.style.setProperty('background', 'transparent', 'important');
       }
 
-      console.log(`?“ Window resized: ${window.innerWidth}x${window.innerHeight}`);
-      window.dispatchEvent(new Event('flutter-resize'));
-    });
-
-    // ì´ˆê¸° ë¡œë“œ ?œì—????ë²??¤í–‰
-    window.addEventListener('load', function () {
-      // ?¸ë¼???¤í????œê±°?˜ê³  CSS ê·œì¹™???ìš©?˜ë„ë¡???
-      const html = document.documentElement;
-      const flutterView = document.querySelector('flutter-view');
-
-      // HTMLê³?Flutter ë·°ì˜ ?¸ë¼???¤í????œê±°
-      html.style.removeProperty('height');
-      html.style.removeProperty('width');
-      if (flutterView) {
-        flutterView.style.removeProperty('height');
-        flutterView.style.removeProperty('width');
+      // Flutter ì»¨í…Œ?´ë„ˆ ?¹ë³„ ì²˜ë¦¬
+      if (flutterContainer) {
+        flutterContainer.style.setProperty('position', 'fixed', 'important');
+        flutterContainer.style.setProperty('z-index', '1', 'important');
       }
 
-      console.log(`?“ Initial size: ${window.innerWidth}x${window.innerHeight}`);
-      window.dispatchEvent(new Event('flutter-resize'));
-    });
+      console.log('?”§ ê°•ë ¥??ë°˜ì‘???¬ê¸° ?ìš© ?„ë£Œ');
+    }
 
-    // 5. ??ì£¼ê¸°?ìœ¼ë¡??¸ë¼???¤í????œê±° (Flutterê°€ ?¤ì‹œ ?¤ì •?˜ëŠ” ê²½ìš° ?€ë¹?
+    // ?”¥ ?”ë©´ ?¬ê¸° ë³€ê²?ê°ì? ë°?ê°•ì œ ?˜ì •
+    function handleResize() {
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+
+      console.log(`?“ ?”ë©´ ?¬ê¸° ë³€ê²? ${viewportWidth}x${viewportHeight}`);
+
+      // ì¦‰ì‹œ ?¬ê¸° ?˜ì •
+      forceResponsiveSize();
+
+      // Flutter ë¦¬ì‚¬?´ì¦ˆ ?´ë²¤??ë°œìƒ
+      window.dispatchEvent(new Event('flutter-resize'));
+
+      // ì¶”ê? ì§€??????ë²????˜ì • (Flutterê°€ ?¤ì‹œ ?¤ì •?˜ëŠ” ê²½ìš° ?€ë¹?
+      setTimeout(() => {
+        forceResponsiveSize();
+      }, 100);
+    }
+
+    // ?”¥ ëª¨ë“  ê°€?¥í•œ ?´ë²¤?¸ì— ë¦¬ì‚¬?´ì¦ˆ ?¸ë“¤???°ê²°
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('orientationchange', handleResize);
+    window.addEventListener('load', handleResize);
+    window.addEventListener('DOMContentLoaded', handleResize);
+
+    // ?”¥ Flutter ê´€???´ë²¤?¸ì—???°ê²°
+    window.addEventListener('flutter-first-frame', handleResize);
+    window.addEventListener('flutter-resize', handleResize);
+
+    // ì´ˆê¸° ë¡œë“œ???ˆë¡œ??ê°•ë ¥???œìŠ¤?œì—???ë™ ì²˜ë¦¬??
+
+    // 5. ??ì£¼ê¸°?ìœ¼ë¡?ê°•ì œ ?¬ê¸° ?˜ì • (Flutterê°€ ?¤ì‹œ ?¤ì •?˜ëŠ” ê²½ìš° ?€ë¹?
     setInterval(function () {
+      // ?¸ë¼???¤í????œê±°
       const html = document.documentElement;
       const flutterView = document.querySelector('flutter-view');
 
       if (html.style.height || html.style.width) {
-        console.log('?”§ Removing HTML inline styles');
+        console.log('?”§ HTML ?¸ë¼???¤í????œê±°');
         html.style.removeProperty('height');
         html.style.removeProperty('width');
       }
 
       if (flutterView && (flutterView.style.height || flutterView.style.width)) {
-        console.log('?”§ Removing Flutter view inline styles');
-        flutterView.style.removeProperty('height');
-        flutterView.style.removeProperty('width');
-      }
-    }, 100); // 0.1ì´ˆë§ˆ??ì²´í¬ (???ì£¼)
-
-    // 6. ??Flutter ë¡œë“œ ?„ë£Œ ??ê°•ì œ ?¤í????ìš©
-    window.addEventListener('flutter-first-frame', function () {
-      console.log('?¬ Flutter first frame loaded, applying responsive styles');
-      const html = document.documentElement;
-      const flutterView = document.querySelector('flutter-view');
-
-      // ëª¨ë“  ?¸ë¼???¤í????œê±°
-      html.style.removeProperty('height');
-      html.style.removeProperty('width');
-      if (flutterView) {
+        console.log('?”§ Flutter ë·??¸ë¼???¤í????œê±°');
         flutterView.style.removeProperty('height');
         flutterView.style.removeProperty('width');
       }
 
-      // CSS ê·œì¹™ ê°•ì œ ?ìš©
-      html.style.setProperty('width', '100vw', 'important');
-      html.style.setProperty('height', '100vh', 'important');
-      if (flutterView) {
-        flutterView.style.setProperty('width', '100vw', 'important');
-        flutterView.style.setProperty('height', '100vh', 'important');
-      }
-    });
+      // ê°•ì œ ?¬ê¸° ?˜ì •
+      forceResponsiveSize();
+    }, 50); // 0.05ì´ˆë§ˆ??ì²´í¬ (???ì£¼)
+
+    // 6. ??Flutter ë¡œë“œ ?„ë£Œ???ˆë¡œ??ê°•ë ¥???œìŠ¤?œì—???ë™ ì²˜ë¦¬??
   </script>
 </head>
 
 <body>
-  <!-- ??HTML ?Œë”??ê°•ì œ ?¤ì • (flutter_bootstrap.js ë¡œë“œ ?„ì— ?¤í–‰) -->
+  <!-- ??CanvasKit ?Œë”???¤ì • (flutter_bootstrap.js ë¡œë“œ ?„ì— ?¤í–‰) -->
   <script>
-    // ?”¥ CanvasKit ?„ì „ ì°¨ë‹¨ - HTML ?Œë”?¬ë§Œ ?¬ìš©
+    // ?”¥ CanvasKit ?Œë”???¬ìš© - ???ˆì •?ì¸ ?Œë”ë§?
     if (!window.flutterConfiguration) {
       window.flutterConfiguration = {};
     }
-    window.flutterConfiguration.renderer = "html";
-    window.flutterConfiguration.canvasKitBaseUrl = null;  // CanvasKit ë¡œë“œ ì°¨ë‹¨
-    console.log('?”’ Forced HTML renderer, CanvasKit blocked');
+    window.flutterConfiguration.renderer = "canvaskit";
+    window.flutterConfiguration.canvasKitBaseUrl = "https://unpkg.com/canvaskit-wasm@0.39.0/bin/";
+    console.log('?”’ Using CanvasKit renderer for better performance');
   </script>
-  <!-- ??HTML ?Œë”??ëª…ì‹œ??ì§€??(CanvasKit WebGL ì¶©ëŒ ë°©ì?) -->
-  <script src="flutter_bootstrap.js" data-renderer="html"></script>
+  <!-- ??CanvasKit ?Œë”??ëª…ì‹œ??ì§€??(???ˆì •?ì¸ ?Œë”ë§? -->
+  <script src="flutter_bootstrap.js" data-renderer="canvaskit"></script>
 </body>
 
 </html>
