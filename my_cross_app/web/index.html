@@ -125,6 +125,62 @@
       height: 100vh !important;
     }
 
+    /* ?�� 반응???�스??�?버튼 ?�정 */
+    .flt-text,
+    .flt-text span,
+    .flt-text div {
+      white-space: nowrap !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      writing-mode: horizontal-tb !important;
+      text-orientation: mixed !important;
+      direction: ltr !important;
+      unicode-bidi: normal !important;
+    }
+
+    /* 버튼 ?�기 조정 */
+    .flt-button,
+    .flt-elevated-button,
+    .flt-outlined-button {
+      min-width: auto !important;
+      min-height: 32px !important;
+      padding: 4px 8px !important;
+      font-size: 12px !important;
+      line-height: 1.2 !important;
+    }
+
+    /* ?�이�?버튼 ?�기 조정 */
+    .flt-icon-button {
+      width: 24px !important;
+      height: 24px !important;
+      min-width: 24px !important;
+      min-height: 24px !important;
+      padding: 2px !important;
+    }
+
+    /* ?�이�??� ?�스???�정 */
+    .flt-table-cell,
+    .flt-data-table-cell {
+      white-space: nowrap !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      writing-mode: horizontal-tb !important;
+    }
+
+    /* 그리???�이???�기 조정 */
+    .flt-grid-item {
+      min-width: 120px !important;
+      min-height: 120px !important;
+    }
+
+    /* 컨테?�너 반응???�정 */
+    .flt-container,
+    .flt-card {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      overflow: visible !important;
+    }
+
     /* 모든 Flutter 관???�소 강제 반응??*/
     flt-glass-pane[style*="width"],
     flt-glass-pane[style*="height"],
@@ -474,6 +530,45 @@
       console.log('?�� 강력??반응???�기 ?�용 ?�료');
     }
 
+    // ?�� ?�스??방향 ?�정 ?�수
+    function fixTextDirection() {
+      // 모든 ?�스???�소 찾기
+      const textElements = document.querySelectorAll('flt-text, flt-text span, flt-text div, [class*="text"]');
+
+      textElements.forEach(element => {
+        // ?�스??방향 강제 ?�정
+        element.style.setProperty('writing-mode', 'horizontal-tb', 'important');
+        element.style.setProperty('text-orientation', 'mixed', 'important');
+        element.style.setProperty('direction', 'ltr', 'important');
+        element.style.setProperty('unicode-bidi', 'normal', 'important');
+        element.style.setProperty('white-space', 'nowrap', 'important');
+        element.style.setProperty('overflow', 'visible', 'important');
+        element.style.setProperty('text-overflow', 'clip', 'important');
+      });
+
+      // 버튼 ?�기 ?�정
+      const buttons = document.querySelectorAll('flt-elevated-button, flt-outlined-button, flt-text-button, [class*="button"]');
+      buttons.forEach(button => {
+        button.style.setProperty('min-width', 'auto', 'important');
+        button.style.setProperty('min-height', '32px', 'important');
+        button.style.setProperty('padding', '4px 8px', 'important');
+        button.style.setProperty('font-size', '12px', 'important');
+        button.style.setProperty('line-height', '1.2', 'important');
+      });
+
+      // ?�이�?버튼 ?�기 ?�정
+      const iconButtons = document.querySelectorAll('flt-icon-button, [class*="icon-button"]');
+      iconButtons.forEach(button => {
+        button.style.setProperty('width', '24px', 'important');
+        button.style.setProperty('height', '24px', 'important');
+        button.style.setProperty('min-width', '24px', 'important');
+        button.style.setProperty('min-height', '24px', 'important');
+        button.style.setProperty('padding', '2px', 'important');
+      });
+
+      console.log('?�� ?�스??방향 �?버튼 ?�기 ?�정 ?�료');
+    }
+
     // ?�� ?�면 ?�기 변�?감�? �?강제 ?�정
     function handleResize() {
       const viewportWidth = window.innerWidth;
@@ -483,6 +578,7 @@
 
       // 즉시 ?�기 ?�정
       forceResponsiveSize();
+      fixTextDirection();
 
       // Flutter 리사?�즈 ?�벤??발생
       window.dispatchEvent(new Event('flutter-resize'));
@@ -490,6 +586,7 @@
       // 추�? 지??????�????�정 (Flutter가 ?�시 ?�정?�는 경우 ?��?
       setTimeout(() => {
         forceResponsiveSize();
+        fixTextDirection();
       }, 100);
     }
 
@@ -525,6 +622,7 @@
 
       // 강제 ?�기 ?�정
       forceResponsiveSize();
+      fixTextDirection();
     }, 50); // 0.05초마??체크 (???�주)
 
     // 6. ??Flutter 로드 ?�료???�로??강력???�스?�에???�동 처리??
