@@ -19,12 +19,16 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="êµ??? ì‚° ëª¨ë‹ˆ?°ë§ ?œìŠ¤??>
 
-  <!-- ?”¥ ìºì‹œ ?„ì „ ë¬´íš¨??(ë¸Œë¼?°ì? ê°•ì œ ë¦¬ë¡œ?? -->
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
+  <!-- Performance optimization -->
+  <meta http-equiv="Cache-Control" content="public, max-age=31536000">
+  <meta name="theme-color" content="#0071E3">
+  
+  <!-- Preconnect for faster resource loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://www.gstatic.com">
+  <link rel="dns-prefetch" href="https://firebasestorage.googleapis.com">
 
   <!-- ?¹ì—???Œì¼ ?…ë¡œ?œë? ?„í•œ ì¶”ê? ë©”í? ?œê·¸ -->
   <!-- ??ë·°í¬???¤ì • (CanvasKit ?Œë”?¬ìš©) -->
@@ -39,11 +43,27 @@
       height: 100%;
       margin: 0;
       padding: 0;
-      background-color: #f5f7fa;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.47;
+      color: #1D1D1F;
+    }
+    
+    /* Performance optimizations */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
     }
 
     #flutter-container {
@@ -64,256 +84,72 @@
   <title>Heritage Services App</title>
   <link rel="manifest" href="manifest.json">
 
-  <!-- Firebase SDK (Analytics ?œê±°) -->
-  <script type="module">
-    // Import the functions you need from the SDKs you need
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
-    import { getFirestore, connectFirestoreEmulator } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
-    import { getStorage } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";
+  <!-- Firebase SDK (ì§€??ë¡œë”©?¼ë¡œ ?±ëŠ¥ ìµœì ?? -->
+  <script type="module" defer>
+    // Firebase ì´ˆê¸°?”ë? ì§€?°í•˜??ì´ˆê¸° ë¡œë”© ?ë„ ?¥ìƒ
+    (async () => {
+      try {
+        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js");
+        const { getFirestore } = await import("https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js");
+        const { getStorage } = await import("https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js");
 
-    // Your web app's Firebase configuration
-    const firebaseConfig = {
-      apiKey: "<set-via-local-config>",
-      authDomain: "heritageservices-23a6c.firebaseapp.com",
-      projectId: "heritageservices-23a6c",
-      storageBucket: "heritageservices-23a6c.firebasestorage.app",
-      messagingSenderId: "661570902154",
-      appId: "1:661570902154:web:17d16562436aa476da3573"
-    };
+        const firebaseConfig = {
+          apiKey: "<set-via-local-config>",
+          authDomain: "heritageservices-23a6c.firebaseapp.com",
+          projectId: "heritageservices-23a6c",
+          storageBucket: "heritageservices-23a6c.firebasestorage.app",
+          messagingSenderId: "661570902154",
+          appId: "1:661570902154:web:17d16562436aa476da3573"
+        };
 
-    // Initialize Firebase (Analytics ?œê±°)
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const storage = getStorage(app);
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
 
-    // Firebase ?°ê²° ?¤ì • ê°œì„ 
-    console.log('?”¥ Firebase ì´ˆê¸°???„ë£Œ');
-
-    // ?°ê²° ?íƒœ ëª¨ë‹ˆ?°ë§
-    db.enableNetwork().then(() => {
-      console.log('??Firestore ?¤íŠ¸?Œí¬ ?°ê²° ?œì„±??);
-    }).catch((error) => {
-      console.error('??Firestore ?¤íŠ¸?Œí¬ ?°ê²° ?¤íŒ¨:', error);
-    });
-
-    // ?„ì—­ ë³€?˜ë¡œ ?¤ì • (Flutter?ì„œ ?‘ê·¼ ê°€??
-    window.firebaseApp = app;
-    window.firebaseDb = db;
-    window.firebaseStorage = storage;
+        // ?„ì—­ ë³€?˜ë¡œ ?¤ì • (Flutter?ì„œ ?‘ê·¼ ê°€??
+        window.firebaseApp = app;
+        window.firebaseDb = db;
+        window.firebaseStorage = storage;
+      } catch (error) {
+        console.error('Firebase ì´ˆê¸°???¤ë¥˜:', error);
+      }
+    })();
   </script>
-  <!-- ??Service Worker ?„ì „ ë¹„í™œ?±í™” (HTTP ?˜ê²½ ì§€?? -->
-  <script>
-    console.log('?”¥ ìºì‹œ ?´ë¦¬???œì‘...');
-
-    // 1. ê¸°ì¡´ Service Worker ëª¨ë‘ ?œê±°
+  <!-- Service Worker ë¹„í™œ?±í™” ë°??±ëŠ¥ ìµœì ??-->
+  <script defer>
+    // Service Worker ë¹„í™œ?±í™” (HTTP ?˜ê²½ ì§€??
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations()
-        .then((registrations) => {
-          if (registrations.length > 0) {
-            console.log(`?—‘ï¸?${registrations.length}ê°?Service Worker ?? œ ì¤?..`);
-          }
-          registrations.forEach((registration) => {
-            registration.unregister()
-              .then(() => console.log('??Service Worker ?? œ??))
-              .catch((err) => console.warn('? ï¸ Service worker unregister failed:', err));
-          });
-        })
-        .catch((err) => console.warn('Service worker lookup failed:', err));
+      navigator.serviceWorker.getRegistrations().then(registrations => {
+        registrations.forEach(reg => reg.unregister().catch(() => {}));
+      }).catch(() => {});
     }
 
-    // 1-1. ëª¨ë“  ìºì‹œ ?¤í† ë¦¬ì? ?? œ (CanvasKit wasm ìºì‹œ ?¬í•¨)
-    if ('caches' in window) {
-      caches.keys().then(cacheNames => {
-        if (cacheNames.length > 0) {
-          console.log(`?—‘ï¸?${cacheNames.length}ê°?ìºì‹œ ?? œ ì¤?..`);
-          return Promise.all(
-            cacheNames.map(cacheName => {
-              console.log(`  - ?? œ: ${cacheName}`);
-              return caches.delete(cacheName);
-            })
-          );
-        }
-      }).then(() => {
-        console.log('??ëª¨ë“  ìºì‹œ ?? œ ?„ë£Œ');
-      }).catch(err => console.warn('? ï¸ ìºì‹œ ?? œ ?¤íŒ¨:', err));
-    }
-
-    // 2. Service Worker API ?ì²´ë¥?ë¬´ë ¥??(ê°•ì œ ë¹„í™œ?±í™”)
-    if ('serviceWorker' in navigator) {
-      Object.defineProperty(navigator, 'serviceWorker', {
-        get: function () {
-          console.log('Service Worker API blocked for HTTP environment');
-          return undefined;
-        }
-      });
-    }
-
-    // 3. Flutter ?¤ì •?¼ë¡œ Service Worker ë¹„í™œ?±í™” + CanvasKit ?Œë”???¬ìš©
+    // Flutter ?¤ì • (CanvasKit ?Œë”???¬ìš©)
     window.flutterConfiguration = {
       serviceWorkerVersion: null,
-      // ??CanvasKit ?Œë”???¬ìš© (???ˆì •?ì¸ ?Œë”ë§?
       renderer: "canvaskit",
     };
 
     // 4. ??ê¸°ì¡´ ë¦¬ì‚¬?´ì¦ˆ ?´ë²¤?¸ëŠ” ?ˆë¡œ??ê°•ë ¥???œìŠ¤?œìœ¼ë¡??€ì²´ë¨
 
-    // ?”¥ ë°˜ì‘????ë¬¸ì œ ?„ì „ ?´ê²°???„í•œ ê°•ë ¥???¨ìˆ˜
-    function forceResponsiveSize() {
-      const html = document.documentElement;
-      const body = document.body;
-      const flutterContainer = document.getElementById('flutter-container');
-      const flutterView = document.querySelector('flutter-view');
-      const glassPane = document.querySelector('flt-glass-pane');
-      const sceneHost = document.querySelector('flt-scene-host');
-      const platformView = document.querySelector('flt-platform-view');
-      const canvas = document.querySelector('canvas');
-
-      // ëª¨ë“  ?”ì†Œ??ê°•ì œë¡?100% ?¬ê¸° ?ìš©
-      const elements = [html, body, flutterContainer, flutterView, glassPane, sceneHost, platformView, canvas];
-
-      elements.forEach(element => {
-        if (element) {
-          // ê¸°ë³¸ ?¬ê¸° ?¤ì •
-          element.style.setProperty('width', '100vw', 'important');
-          element.style.setProperty('height', '100vh', 'important');
-          element.style.setProperty('min-width', '100vw', 'important');
-          element.style.setProperty('min-height', '100vh', 'important');
-          element.style.setProperty('max-width', '100vw', 'important');
-          element.style.setProperty('max-height', '100vh', 'important');
-
-          // ?„ì¹˜ ?¤ì •
-          element.style.setProperty('position', 'absolute', 'important');
-          element.style.setProperty('top', '0', 'important');
-          element.style.setProperty('left', '0', 'important');
-          element.style.setProperty('right', '0', 'important');
-          element.style.setProperty('bottom', '0', 'important');
-
-          // ë³€???¤ì •
-          element.style.setProperty('transform', 'scale(1)', 'important');
-          element.style.setProperty('transform-origin', 'top left', 'important');
-
-          // ?¤ë²„?Œë¡œ???¤ì •
-          element.style.setProperty('overflow', 'hidden', 'important');
-
-          // ë§ˆì§„/?¨ë”© ?œê±°
-          element.style.setProperty('margin', '0', 'important');
-          element.style.setProperty('padding', '0', 'important');
-        }
-      });
-
-      // CanvasKit ìº”ë²„???¹ë³„ ì²˜ë¦¬
-      if (canvas) {
-        canvas.style.setProperty('display', 'block', 'important');
-        canvas.style.setProperty('outline', 'none', 'important');
-        canvas.style.setProperty('border', 'none', 'important');
-        canvas.style.setProperty('background', 'transparent', 'important');
-      }
-
-      // Flutter ì»¨í…Œ?´ë„ˆ ?¹ë³„ ì²˜ë¦¬
-      if (flutterContainer) {
-        flutterContainer.style.setProperty('position', 'fixed', 'important');
-        flutterContainer.style.setProperty('z-index', '1', 'important');
-      }
-
-      console.log('?”§ ê°•ë ¥??ë°˜ì‘???¬ê¸° ?ìš© ?„ë£Œ');
-    }
-
-    // ?”¥ ?ìŠ¤??ë°©í–¥ ?˜ì • ?¨ìˆ˜
-    function fixTextDirection() {
-      // ëª¨ë“  ?ìŠ¤???”ì†Œ ì°¾ê¸°
-      const textElements = document.querySelectorAll('flt-text, flt-text span, flt-text div, [class*="text"]');
-
-      textElements.forEach(element => {
-        // ?ìŠ¤??ë°©í–¥ ê°•ì œ ?˜ì •
-        element.style.setProperty('writing-mode', 'horizontal-tb', 'important');
-        element.style.setProperty('text-orientation', 'mixed', 'important');
-        element.style.setProperty('direction', 'ltr', 'important');
-        element.style.setProperty('unicode-bidi', 'normal', 'important');
-        element.style.setProperty('white-space', 'nowrap', 'important');
-        element.style.setProperty('overflow', 'visible', 'important');
-        element.style.setProperty('text-overflow', 'clip', 'important');
-      });
-
-      // ë²„íŠ¼ ?¬ê¸° ?˜ì •
-      const buttons = document.querySelectorAll('flt-elevated-button, flt-outlined-button, flt-text-button, [class*="button"]');
-      buttons.forEach(button => {
-        button.style.setProperty('min-width', 'auto', 'important');
-        button.style.setProperty('min-height', '32px', 'important');
-        button.style.setProperty('padding', '4px 8px', 'important');
-        button.style.setProperty('font-size', '12px', 'important');
-        button.style.setProperty('line-height', '1.2', 'important');
-      });
-
-      // ?„ì´ì½?ë²„íŠ¼ ?¬ê¸° ?˜ì •
-      const iconButtons = document.querySelectorAll('flt-icon-button, [class*="icon-button"]');
-      iconButtons.forEach(button => {
-        button.style.setProperty('width', '24px', 'important');
-        button.style.setProperty('height', '24px', 'important');
-        button.style.setProperty('min-width', '24px', 'important');
-        button.style.setProperty('min-height', '24px', 'important');
-        button.style.setProperty('padding', '2px', 'important');
-      });
-
-      console.log('?”§ ?ìŠ¤??ë°©í–¥ ë°?ë²„íŠ¼ ?¬ê¸° ?˜ì • ?„ë£Œ');
-    }
-
-    // ?”¥ ?”ë©´ ?¬ê¸° ë³€ê²?ê°ì? ë°?ê°•ì œ ?˜ì •
+    // ë°˜ì‘???¬ê¸° ì¡°ì • (?±ëŠ¥ ìµœì ?? throttling ?ìš©)
+    let resizeTimer;
     function handleResize() {
-      const viewportWidth = window.innerWidth;
-      const viewportHeight = window.innerHeight;
-
-      console.log(`?“ ?”ë©´ ?¬ê¸° ë³€ê²? ${viewportWidth}x${viewportHeight}`);
-
-      // ì¦‰ì‹œ ?¬ê¸° ?˜ì •
-      forceResponsiveSize();
-      fixTextDirection();
-
-      // Flutter ë¦¬ì‚¬?´ì¦ˆ ?´ë²¤??ë°œìƒ
-      window.dispatchEvent(new Event('flutter-resize'));
-
-      // ì¶”ê? ì§€??????ë²????˜ì • (Flutterê°€ ?¤ì‹œ ?¤ì •?˜ëŠ” ê²½ìš° ?€ë¹?
-      setTimeout(() => {
-        forceResponsiveSize();
-        fixTextDirection();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const html = document.documentElement;
+        const body = document.body;
+        const flutterContainer = document.getElementById('flutter-container');
+        if (flutterContainer) {
+          flutterContainer.style.width = '100%';
+          flutterContainer.style.height = '100%';
+        }
+        window.dispatchEvent(new Event('flutter-resize'));
       }, 100);
     }
 
-    // ?”¥ ëª¨ë“  ê°€?¥í•œ ?´ë²¤?¸ì— ë¦¬ì‚¬?´ì¦ˆ ?¸ë“¤???°ê²°
-    window.addEventListener('resize', handleResize);
-    window.addEventListener('orientationchange', handleResize);
-    window.addEventListener('load', handleResize);
-    window.addEventListener('DOMContentLoaded', handleResize);
-
-    // ?”¥ Flutter ê´€???´ë²¤?¸ì—???°ê²°
-    window.addEventListener('flutter-first-frame', handleResize);
-    window.addEventListener('flutter-resize', handleResize);
-
-    // ì´ˆê¸° ë¡œë“œ???ˆë¡œ??ê°•ë ¥???œìŠ¤?œì—???ë™ ì²˜ë¦¬??
-
-    // 5. ??ì£¼ê¸°?ìœ¼ë¡?ê°•ì œ ?¬ê¸° ?˜ì • (Flutterê°€ ?¤ì‹œ ?¤ì •?˜ëŠ” ê²½ìš° ?€ë¹?
-    setInterval(function () {
-      // ?¸ë¼???¤í????œê±°
-      const html = document.documentElement;
-      const flutterView = document.querySelector('flutter-view');
-
-      if (html.style.height || html.style.width) {
-        console.log('?”§ HTML ?¸ë¼???¤í????œê±°');
-        html.style.removeProperty('height');
-        html.style.removeProperty('width');
-      }
-
-      if (flutterView && (flutterView.style.height || flutterView.style.width)) {
-        console.log('?”§ Flutter ë·??¸ë¼???¤í????œê±°');
-        flutterView.style.removeProperty('height');
-        flutterView.style.removeProperty('width');
-      }
-
-      // ê°•ì œ ?¬ê¸° ?˜ì •
-      forceResponsiveSize();
-      fixTextDirection();
-    }, 50); // 0.05ì´ˆë§ˆ??ì²´í¬ (???ì£¼)
-
-    // 6. ??Flutter ë¡œë“œ ?„ë£Œ???ˆë¡œ??ê°•ë ¥???œìŠ¤?œì—???ë™ ì²˜ë¦¬??
+    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('orientationchange', handleResize, { passive: true });
   </script>
 </head>
 
