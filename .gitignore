@@ -9,6 +9,7 @@ android/.gradle/
 __pycache__/
 *.pyc
 .env
+.env.*
 venv/
 .venv/
 
@@ -41,6 +42,11 @@ logs/
 # Temporary files
 *.tmp
 *.temp
+
+# Local Firebase config
+my_cross_app/android/app/google-services.json
+my_cross_app/android/app/src/google-services.json
+my_cross_app/ios/Runner/GoogleService-Info.plist
 
 # Python virtual environments and cache
 server/.venv/

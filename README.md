@@ -529,8 +529,8 @@ flutter pub get
 ```
 
 #### 3.2 Firebase Setup
-1. Place `google-services.json` (Android) and `GoogleService-Info.plist` (iOS) files
-2. Verify `lib/firebase_options.dart` file (automatically generated)
+1. Place `google-services.json` (Android) and `GoogleService-Info.plist` (iOS) locally only. Do not commit them.
+2. Provide Firebase web and Android values via `--dart-define` or local CI/CD secrets before build.
 
 #### 3.3 Environment Variable Setup
 Set API address in `lib/core/config/env.dart` file:
@@ -714,7 +714,7 @@ file: <image file>
 **Symptom**: Firestore data not loading
 
 **Solution**:
-1. Verify `google-services.json` file
+1. Verify your local `google-services.json` file
 2. Check Firebase project configuration
 3. Verify Firestore rules (development mode: allow read/write)
 

@@ -522,8 +522,8 @@ flutter pub get
 ```
 
 #### 3.2 Firebase 설정
-1. `google-services.json` (Android) 및 `GoogleService-Info.plist` (iOS) 파일 배치
-2. `lib/firebase_options.dart` 파일 확인 (자동 생성됨)
+1. `google-services.json` (Android) 및 `GoogleService-Info.plist` (iOS) 파일은 로컬에만 두고 커밋하지 않습니다.
+2. 빌드 전에 Firebase 웹/안드로이드 값은 `--dart-define` 또는 로컬 CI/CD 시크릿으로 주입합니다.
 
 #### 3.3 환경변수 설정
 `lib/core/config/env.dart` 파일에서 API 주소 설정:
@@ -707,7 +707,7 @@ file: <이미지 파일>
 **증상**: Firestore 데이터가 로드되지 않음
 
 **해결**:
-1. `google-services.json` 파일 확인
+1. 로컬의 `google-services.json` 파일 확인
 2. Firebase 프로젝트 설정 확인
 3. Firestore 규칙 확인 (개발 모드: 읽기/쓰기 허용)
 

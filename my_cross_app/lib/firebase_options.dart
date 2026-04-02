@@ -1,18 +1,47 @@
-// lib/firebase_options.dart
-//
-// Firebase ?ÑÎ°ú?ùÌä∏ ?òÎèô ?∞Í≤∞???§Ï†ï
-// Í∞??åÎû´??Android / iOS / Web) Î≥?FirebaseOptions ?ïÏùò
-// ÏΩòÏÜî?êÏÑú Î∞úÍ∏âÎ∞õÏ? ??ID/App ID Í∞íÏúºÎ°?ÍµêÏ≤¥?¥Ïïº ?ïÏÉÅ ?ôÏûë??
-
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
-    show defaultTargetPlatform, kIsWeb, TargetPlatform;
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 
 class DefaultFirebaseOptions {
+  static const String _webApiKey = String.fromEnvironment('FIREBASE_WEB_API_KEY');
+  static const String _webAuthDomain = String.fromEnvironment(
+    'FIREBASE_WEB_AUTH_DOMAIN',
+  );
+  static const String _webProjectId = String.fromEnvironment(
+    'FIREBASE_WEB_PROJECT_ID',
+  );
+  static const String _webStorageBucket = String.fromEnvironment(
+    'FIREBASE_WEB_STORAGE_BUCKET',
+  );
+  static const String _webMessagingSenderId = String.fromEnvironment(
+    'FIREBASE_WEB_MESSAGING_SENDER_ID',
+  );
+  static const String _webAppId = String.fromEnvironment('FIREBASE_WEB_APP_ID');
+  static const String _webMeasurementId = String.fromEnvironment(
+    'FIREBASE_WEB_MEASUREMENT_ID',
+  );
+
+  static const String _androidApiKey = String.fromEnvironment(
+    'FIREBASE_ANDROID_API_KEY',
+  );
+  static const String _androidAppId = String.fromEnvironment(
+    'FIREBASE_ANDROID_APP_ID',
+  );
+  static const String _androidMessagingSenderId = String.fromEnvironment(
+    'FIREBASE_ANDROID_MESSAGING_SENDER_ID',
+  );
+  static const String _androidProjectId = String.fromEnvironment(
+    'FIREBASE_ANDROID_PROJECT_ID',
+  );
+  static const String _androidStorageBucket = String.fromEnvironment(
+    'FIREBASE_ANDROID_STORAGE_BUCKET',
+  );
+
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
       return web;
     }
+
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return android;
@@ -23,30 +52,21 @@ class DefaultFirebaseOptions {
     }
   }
 
-  // ?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä
-  // Web
-  // Firebase Console ??Web ????SDK ?§Ï†ï???àÎäî Í∞íÏúºÎ°?ÍµêÏ≤¥
-  // ?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: "<set-via-local-config>",
-    authDomain: "heritageservices-23a6c.firebaseapp.com",
-    projectId: "heritageservices-23a6c",
-    storageBucket: "heritageservices-23a6c.firebasestorage.app", // ???πÏö© ?¨Î∞îÎ•?storageBucket
-    messagingSenderId: "661570902154",
-    appId: "1:661570902154:web:17d16562436aa476da3573",
-    measurementId: "G-4RG8QBWDPG",
+    apiKey: _webApiKey,
+    authDomain: _webAuthDomain,
+    projectId: _webProjectId,
+    storageBucket: _webStorageBucket,
+    messagingSenderId: _webMessagingSenderId,
+    appId: _webAppId,
+    measurementId: _webMeasurementId.isEmpty ? null : _webMeasurementId,
   );
 
-  // ?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä
-  // Android
-  // Firebase Console ??Android ????google-services.json ?¥Î? Í∞?
-  // ?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: "<set-via-local-config>",
-    appId: "1:661570902154:android:c8ebfca9b4b6c1deda3573",
-    messagingSenderId: "661570902154",
-    projectId: "heritageservices-23a6c",
-    storageBucket: "heritageservices-23a6c.appspot.com", // ???òÏ†ï??
+    apiKey: _androidApiKey,
+    appId: _androidAppId,
+    messagingSenderId: _androidMessagingSenderId,
+    projectId: _androidProjectId,
+    storageBucket: _androidStorageBucket,
   );
 }
-

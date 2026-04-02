@@ -19,7 +19,7 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="�???�산 모니?�링 ?�스??>
+  <meta name="description" content="국가유산 모니터링 시스템">
 
   <!-- Performance optimization -->
   <meta http-equiv="Cache-Control" content="public, max-age=31536000">
@@ -30,14 +30,14 @@
   <link rel="preconnect" href="https://www.gstatic.com">
   <link rel="dns-prefetch" href="https://firebasestorage.googleapis.com">
 
-  <!-- ?�에???�일 ?�로?��? ?�한 추�? 메�? ?�그 -->
-  <!-- ??뷰포???�정 (CanvasKit ?�더?�용) -->
+  <!-- 웹에서 파일 업로드를 위한 추가 메타 태그 -->
+  <!-- ✅ 뷰포트 설정 (CanvasKit 렌더러용) -->
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy"
     content="default-src *; img-src * data: blob:; media-src * data: blob:; connect-src *; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; font-src * data:; script-src-elem * 'unsafe-inline' 'unsafe-eval';">
 
-  <!-- ?�스???�트 ?�용?�로 ?�트 로딩 ?�류 방�? -->
+  <!-- 시스템 폰트 사용으로 폰트 로딩 오류 방지 -->
     <style>
     html, body {
       height: 100%;
@@ -84,55 +84,24 @@
   <title>Heritage Services App</title>
   <link rel="manifest" href="manifest.json">
 
-  <!-- Firebase SDK (지??로딩?�로 ?�능 최적?? -->
-  <script type="module" defer>
-    // Firebase 초기?��? 지?�하??초기 로딩 ?�도 ?�상
-    (async () => {
-      try {
-        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js");
-        const { getFirestore } = await import("https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js");
-        const { getStorage } = await import("https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js");
-
-        const firebaseConfig = {
-          apiKey: "<set-via-local-config>",
-          authDomain: "heritageservices-23a6c.firebaseapp.com",
-          projectId: "heritageservices-23a6c",
-          storageBucket: "heritageservices-23a6c.firebasestorage.app",
-          messagingSenderId: "661570902154",
-          appId: "1:661570902154:web:17d16562436aa476da3573"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const storage = getStorage(app);
-
-        // ?�역 변?�로 ?�정 (Flutter?�서 ?�근 가??
-        window.firebaseApp = app;
-        window.firebaseDb = db;
-        window.firebaseStorage = storage;
-      } catch (error) {
-        console.error('Firebase 초기???�류:', error);
-      }
-    })();
-  </script>
-  <!-- Service Worker 비활?�화 �??�능 최적??-->
+  <!-- Service Worker 비활성화 및 성능 최적화 -->
   <script defer>
-    // Service Worker 비활?�화 (HTTP ?�경 지??
+    // Service Worker 비활성화 (HTTP 환경 지원)
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(registrations => {
         registrations.forEach(reg => reg.unregister().catch(() => {}));
       }).catch(() => {});
     }
 
-    // Flutter ?�정 (CanvasKit ?�더???�용)
+    // Flutter 설정 (CanvasKit 렌더러 사용)
     window.flutterConfiguration = {
       serviceWorkerVersion: null,
       renderer: "canvaskit",
     };
 
-    // 4. ??기존 리사?�즈 ?�벤?�는 ?�로??강력???�스?�으�??�체됨
+    // 4. ✅ 기존 리사이즈 이벤트는 새로운 강력한 시스템으로 대체됨
 
-    // 반응???�기 조정 (?�능 최적?? throttling ?�용)
+    // 반응형 크기 조정 (성능 최적화: throttling 적용)
     let resizeTimer;
     function handleResize() {
       clearTimeout(resizeTimer);
@@ -154,17 +123,17 @@
 </head>
 
 <body>
-  <!-- ??CanvasKit ?�더???�정 (flutter_bootstrap.js 로드 ?�에 ?�행) -->
+  <!-- ✅ CanvasKit 렌더러 설정 (flutter_bootstrap.js 로드 전에 실행) -->
   <script>
-    // ?�� CanvasKit ?�더???�용 - ???�정?�인 ?�더�?
+    // 🔥 CanvasKit 렌더러 사용 - 더 안정적인 렌더링
     if (!window.flutterConfiguration) {
       window.flutterConfiguration = {};
     }
     window.flutterConfiguration.renderer = "canvaskit";
     window.flutterConfiguration.canvasKitBaseUrl = "https://unpkg.com/canvaskit-wasm@0.39.0/bin/";
-    console.log('?�� Using CanvasKit renderer for better performance');
+    console.log('🔒 Using CanvasKit renderer for better performance');
   </script>
-  <!-- ??CanvasKit ?�더??명시??지??(???�정?�인 ?�더�? -->
+  <!-- ✅ CanvasKit 렌더러 명시적 지정 (더 안정적인 렌더링) -->
   <script src="flutter_bootstrap.js" data-renderer="canvaskit"></script>
 </body>
 
