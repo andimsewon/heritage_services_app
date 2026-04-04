@@ -72,3 +72,5 @@ server/**/.venv/
 server/**/venv/
 server/**/__pycache__/
 server/**/*.pyc
+server/image/.cache/
+server/image/.cache/**

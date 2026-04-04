@@ -6,9 +6,8 @@ class SurveyRepository {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   CollectionReference<Map<String, dynamic>> _surveys(String assetId) =>
-      _firestore.collection('heritage_assets').doc(assetId).collection('surveys');
+      _firestore.collection('heritages').doc(assetId).collection('surveys');
 
-  /// Load survey data for a specific year
   Future<SurveyModel?> loadSurvey(String assetId, String year) async {
     if (kDebugMode) {
       debugPrint('[SurveyRepository] Loading survey for asset: $assetId, year: $year');
@@ -37,7 +36,6 @@ class SurveyRepository {
     }
   }
 
-  /// Save survey data for a specific year
   Future<void> saveSurvey(
     String assetId,
     String year,
@@ -82,7 +80,6 @@ class SurveyRepository {
     }
   }
 
-  /// Import survey data from one year to another
   Future<void> importFromYear(
     String assetId,
     String fromYear,
@@ -99,13 +96,12 @@ class SurveyRepository {
         throw Exception('Source survey not found for year: $fromYear');
       }
 
-      // Create a copy with the new year
       final importedSurvey = SurveyModel(
         year: toYear,
         section11: sourceSurvey.section11,
         section12: sourceSurvey.section12,
         section13: sourceSurvey.section13,
-        damageSummary: null, // Don't copy damage summary
+        damageSummary: null,
         generatedAt: null,
         editorUid: editorUid,
         audit: [],
@@ -113,7 +109,6 @@ class SurveyRepository {
 
       await saveSurvey(assetId, toYear, importedSurvey, editorUid: editorUid);
 
-      // Add import audit entry
       await _appendAudit(assetId, toYear, [
         AuditLogEntry(
           timestamp: Timestamp.now(),
@@ -121,7 +116,7 @@ class SurveyRepository {
           action: 'import',
           path: '/',
           before: null,
-          after: 'fromYear→toYear',
+          after: '$fromYear->$toYear',
         ),
       ]);
 
@@ -136,7 +131,6 @@ class SurveyRepository {
     }
   }
 
-  /// Get list of available years for an asset
   Future<List<String>> getAvailableYears(String assetId) async {
     if (kDebugMode) {
       debugPrint('[SurveyRepository] Getting available years for asset: $assetId');
@@ -144,10 +138,8 @@ class SurveyRepository {
 
     try {
       final snapshot = await _surveys(assetId).get();
-      final years = snapshot.docs
-          .map((doc) => doc.id)
-          .toList()
-        ..sort((a, b) => b.compareTo(a)); // Descending order
+      final years = snapshot.docs.map((doc) => doc.id).toList()
+        ..sort((a, b) => b.compareTo(a));
 
       if (kDebugMode) {
         debugPrint('[SurveyRepository] Found years: $years');
@@ -162,7 +154,6 @@ class SurveyRepository {
     }
   }
 
-  /// Build audit entries for changes
   List<AuditLogEntry> _buildAuditEntries({
     required Map<String, dynamic>? previous,
     required Map<String, dynamic> next,
@@ -201,7 +192,6 @@ class SurveyRepository {
     return entries;
   }
 
-  /// Find changes between two data maps
   List<Map<String, dynamic>> _findChanges(
     Map<String, dynamic> before,
     Map<String, dynamic> after,
@@ -221,13 +211,14 @@ class SurveyRepository {
     return changes;
   }
 
-  /// Append audit entries to a survey
   Future<void> _appendAudit(
     String assetId,
     String year,
     List<AuditLogEntry> entries,
   ) async {
-    if (entries.isEmpty) return;
+    if (entries.isEmpty) {
+      return;
+    }
 
     try {
       await _surveys(assetId).doc(year).update({

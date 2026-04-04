@@ -10,7 +10,7 @@ import 'package:my_cross_app/models/section_form_models.dart';
 import 'package:my_cross_app/core/utils/error_handler.dart';
 import 'package:my_cross_app/core/utils/input_validator.dart';
 
-/// Firebase Storage 업로드 오류 (Secure Context 문제)
+/// Firebase Storage ?�로???�류 (Secure Context 문제)
 class SecureContextException implements Exception {
   final String message;
   SecureContextException(this.message);
@@ -24,18 +24,18 @@ class FirebaseService {
   final _st = FirebaseStorage.instance;
 
   FirebaseService() {
-    // Firestore 설정은 Flutter에서 자동으로 처리됨
-    debugPrint('🔥 FirebaseService 초기화 완료');
+    // Firestore ?�정?� Flutter?�서 ?�동?�로 처리??
+    debugPrint('?�� FirebaseService 초기???�료');
   }
 
-  /// 문화유산 사진 업로드 (현황/조사 공용)
+  /// 문화?�산 ?�진 ?�로??(?�황/조사 공용)
   /// folder: 'photos' | 'damage_surveys'
   Future<String> uploadImage({
     required String heritageId,
     required String folder,
     required Uint8List bytes,
   }) async {
-    // 입력 검증 (InputValidator 사용)
+    // ?�력 검�?(InputValidator ?�용)
     final heritageIdError = InputValidator.validateHeritageId(heritageId);
     if (heritageIdError != null) {
       throw ArgumentError(heritageIdError);
@@ -51,16 +51,16 @@ class FirebaseService {
 
     try {
       if (kIsWeb) {
-        debugPrint('🌐 웹 환경에서 이미지 업로드 시도...');
+        debugPrint('?�� ???�경?�서 ?��?지 ?�로???�도...');
       }
 
       final id = const Uuid().v4();
       final ref = _st.ref().child('heritages/$heritageId/$folder/$id.jpg');
 
-      // 웹 환경에서의 메타데이터 설정 개선
+      // ???�경?�서??메�??�이???�정 개선
       final metadata = SettableMetadata(
         contentType: 'image/jpeg',
-        cacheControl: 'max-age=31536000', // 1년 캐시
+        cacheControl: 'max-age=31536000', // 1??캐시
         customMetadata: {
           'heritageId': heritageId,
           'folder': folder,
@@ -72,41 +72,41 @@ class FirebaseService {
       final uploadTask = await ref.putData(bytes, metadata).timeout(
         const Duration(minutes: 5),
         onTimeout: () {
-          throw TimeoutException('이미지 업로드 시간이 초과되었습니다.');
+          throw TimeoutException('?��?지 ?�로???�간??초과?�었?�니??');
         },
       );
 
       if (uploadTask.state == TaskState.success) {
         final downloadUrl = await ref.getDownloadURL();
-        debugPrint('✅ 이미지 업로드 성공: $downloadUrl');
+        debugPrint('???��?지 ?�로???�공: $downloadUrl');
         return downloadUrl;
       } else {
         throw Exception('Upload failed with state: ${uploadTask.state}');
       }
     } on TimeoutException {
-      debugPrint('⏰ 이미지 업로드 타임아웃');
+      debugPrint('Image upload timed out.');
       rethrow;
     } catch (e, stackTrace) {
-      // ErrorHandler를 사용한 에러 로깅
+      // ErrorHandler�??�용???�러 로깅
       ErrorHandler.logFirebaseError(e, 'uploadImage', stackTrace: stackTrace);
 
-      // HTTP 환경에서의 Service Worker 오류인 경우 특별 처리
+      // HTTP ?�경?�서??Service Worker ?�류??경우 ?�별 처리
       if (kIsWeb &&
           (e.toString().contains('Service Worker') ||
               e.toString().contains('Secure Context') ||
               e.toString().contains('not secure'))) {
         throw SecureContextException(
-            '이미지 업로드 실패: HTTPS 환경에서만 사용 가능합니다.\n'
-            'Firebase Hosting에 배포하거나 HTTPS 환경에서 실행해주세요.');
+            '?��?지 ?�로???�패: HTTPS ?�경?�서�??�용 가?�합?�다.\n'
+            'Firebase Hosting??배포?�거??HTTPS ?�경?�서 ?�행?�주?�요.');
       }
 
-      // 사용자 친화적 에러 메시지
+      // ?�용??친화???�러 메시지
       final userMessage = ErrorHandler.getUserFriendlyMessage(e);
       throw Exception(userMessage);
     }
   }
 
-  /// 현황 사진 문서 생성
+  /// ?�황 ?�진 문서 ?�성
   Future<void> addPhoto({
     required String heritageId,
     required String heritageName,
@@ -135,21 +135,21 @@ class FirebaseService {
     });
   }
 
-  /// 손상부 조사 문서 생성 (AI 결과 포함)
-  /// 손상부 조사 문서 생성 (AI 결과 포함)
+  /// ?�상부 조사 문서 ?�성 (AI 결과 ?�함)
+  /// ?�상부 조사 문서 ?�성 (AI 결과 ?�함)
   Future<void> addDamageSurvey({
     required String heritageId,
     required String heritageName,
-    required Uint8List imageBytes,   // ✅ bytes 직접 받도록 수정
+    required Uint8List imageBytes,   // ??bytes 직접 받도�??�정
     required List<Map<String, dynamic>> detections,
     String? desc,
-    String? location,         // 손상 위치
-    String? phenomenon,       // 손상 현상
-    String? inspectorOpinion, // 조사자 의견
+    String? location,         // ?�상 ?�치
+    String? phenomenon,       // ?�상 ?�상
+    String? inspectorOpinion, // 조사???�견
     String? severityGrade,    // A~F
-    Map<String, dynamic>? detailInputs, // 심화조사 입력값
+    Map<String, dynamic>? detailInputs, // ?�화조사 ?�력�?
   }) async {
-    // ✅ Firebase Storage 업로드 + 다운로드 URL 확보
+    // ??Firebase Storage ?�로??+ ?�운로드 URL ?�보
     final imageUrl = await uploadImage(
       heritageId: heritageId,
       folder: 'damage_surveys',
@@ -163,10 +163,10 @@ class FirebaseService {
     final id = const Uuid().v4();
 
     await col.doc(id).set({
-      'imageUrl': imageUrl,    // ✅ getDownloadURL() 반환값 저장
+      'imageUrl': imageUrl,    // ??getDownloadURL() 반환�??�??
       'detections': detections,
       'heritageName': heritageName,
-      'desc': desc ?? '손상부 조사',
+      'desc': desc ?? '?�상부 조사',
       if (location != null) 'location': location,
       if (phenomenon != null) 'phenomenon': phenomenon,
       if (inspectorOpinion != null) 'inspectorOpinion': inspectorOpinion,
@@ -176,29 +176,29 @@ class FirebaseService {
     });
   }
 
-  /// 현황 사진 스트림 (최적화)
+  /// ?�황 ?�진 ?�트�?(최적??
   Stream<QuerySnapshot<Map<String, dynamic>>> photosStream(String heritageId, {String folder = 'photos'}) {
     return _fs
         .collection('heritages')
         .doc(heritageId)
         .collection(folder)
         .orderBy('timestamp', descending: true)
-        .limit(20) // 최대 20개로 제한하여 성능 향상
+        .limit(20) // 최�? 20개로 ?�한?�여 ?�능 ?�상
         .snapshots();
   }
 
-  /// 손상부 조사 스트림 (최신 먼저) - 최적화
+  /// ?�상부 조사 ?�트�?(최신 먼�?) - 최적??
   Stream<QuerySnapshot<Map<String, dynamic>>> damageStream(String heritageId) {
     return _fs
         .collection('heritages')
         .doc(heritageId)
         .collection('damage_surveys')
         .orderBy('timestamp', descending: true)
-        .limit(10) // 최대 10개로 제한하여 성능 향상
+        .limit(10) // 최�? 10개로 ?�한?�여 ?�능 ?�상
         .snapshots();
   }
 
-  /// 현황 사진 삭제 (문서 + 스토리지)
+  /// ?�황 ?�진 ??�� (문서 + ?�토리�?)
   Future<void> deletePhoto({
     required String heritageId,
     required String docId,
@@ -219,7 +219,7 @@ class FirebaseService {
     }
   }
 
-  /// 손상부 조사 삭제 (문서 + 스토리지 이미지)
+  /// ?�상부 조사 ??�� (문서 + ?�토리�? ?��?지)
   Future<void> deleteDamageSurvey({
     required String heritageId,
     required String docId,
@@ -239,123 +239,123 @@ class FirebaseService {
     }
   }
 
-  /// 상세 조사 데이터 저장 (문화유산별 구조)
+  /// ?�세 조사 ?�이???�??(문화?�산�?구조)
   Future<void> addDetailSurvey({
     required String heritageId,
     required String heritageName,
     required Map<String, dynamic> surveyData,
   }) async {
-    print('🚨 FirebaseService.addDetailSurvey 호출됨!');
-    debugPrint('🚨 FirebaseService.addDetailSurvey 호출됨!');
+    print('?�� FirebaseService.addDetailSurvey ?�출??');
+    debugPrint('?�� FirebaseService.addDetailSurvey ?�출??');
     
     try {
-      // Firebase 연결 상태 확인
+      // Firebase ?�결 ?�태 ?�인
       await _fs.enableNetwork();
-      print('✅ Firestore 네트워크 연결 확인됨');
+      print('Firestore network connection verified.');
       
-      print('🔥 Firebase 저장 시작...');
-      debugPrint('🔥 Firebase 저장 시작...');
+      print('?�� Firebase ?�???�작...');
+      debugPrint('?�� Firebase ?�???�작...');
       print('  - HeritageId: $heritageId');
       print('  - HeritageName: $heritageName');
       debugPrint('  - HeritageId: $heritageId');
       debugPrint('  - HeritageName: $heritageName');
-      debugPrint('  - Firestore 앱: ${_fs.app.name}');
-      debugPrint('  - 프로젝트 ID: ${_fs.app.options.projectId}');
+      debugPrint('  - Firestore ?? ${_fs.app.name}');
+      debugPrint('  - ?�로?�트 ID: ${_fs.app.options.projectId}');
       
-      // 문화유산별 컬렉션 구조 사용 (사진과 동일한 방식)
+      // 문화?�산�?컬렉??구조 ?�용 (?�진�??�일??방식)
       final col = _fs
           .collection('heritages')
           .doc(heritageId)
           .collection('detail_surveys');
       final id = const Uuid().v4();
       
-      debugPrint('  - 컬렉션 경로: heritages/$heritageId/detail_surveys');
+      debugPrint('  - 컬렉??경로: heritages/$heritageId/detail_surveys');
       debugPrint('  - 문서 ID: $id');
       
-      // 저장할 데이터 준비 (사진과 동일한 구조)
+      // ?�?�할 ?�이??준�?(?�진�??�일??구조)
       final dataToSave = {
         'heritageId': heritageId,
         'heritageName': heritageName,
         ...surveyData,
         'timestamp': DateTime.now().toIso8601String(),
-        'version': 1, // 버전 추가
+        'version': 1, // 버전 추�?
       };
 
-      debugPrint('  - 저장할 데이터 키들: ${dataToSave.keys.toList()}');
-      debugPrint('  - 데이터 크기: ${dataToSave.toString().length} 문자');
+      debugPrint('  - ?�?�할 ?�이???�들: ${dataToSave.keys.toList()}');
+      debugPrint('  - ?�이???�기: ${dataToSave.toString().length} 문자');
       
-      // 1단계: set() 메서드로 저장 (사진과 동일한 방식)
-      debugPrint('  - 1단계: set() 메서드로 저장 시도...');
+      // 1?�계: set() 메서?�로 ?�??(?�진�??�일??방식)
+      debugPrint('  - 1?�계: set() 메서?�로 ?�???�도...');
       await col.doc(id).set(dataToSave);
       final docId = id;
       
-      debugPrint('✅ Firebase 저장 완료!');
-      debugPrint('  - 저장된 문서 ID: $docId');
-      debugPrint('  - 저장된 시간: ${DateTime.now().toIso8601String()}');
-      debugPrint('  - 컬렉션 경로: heritages/$heritageId/detail_surveys/$docId');
+      debugPrint('??Firebase ?�???�료!');
+      debugPrint('  - ?�?�된 문서 ID: $docId');
+      debugPrint('  - ?�?�된 ?�간: ${DateTime.now().toIso8601String()}');
+      debugPrint('  - 컬렉??경로: heritages/$heritageId/detail_surveys/$docId');
       
-      // 2단계: 저장 후 즉시 확인
-      debugPrint('  - 2단계: 저장 확인 중...');
+      // 2?�계: ?�????즉시 ?�인
+      debugPrint('  - 2?�계: ?�???�인 �?..');
       final savedDoc = await col.doc(docId).get();
       if (savedDoc.exists) {
-        debugPrint('✅ 저장 확인 성공 - 문서가 실제로 존재합니다!');
-        debugPrint('  - 문서 데이터 키들: ${savedDoc.data()?.keys.toList()}');
+        debugPrint('???�???�인 ?�공 - 문서가 ?�제�?존재?�니??');
+        debugPrint('  - 문서 ?�이???�들: ${savedDoc.data()?.keys.toList()}');
         
-        // 3단계: 쿼리로 재확인 (사진과 동일한 방식)
-        debugPrint('  - 3단계: 쿼리로 재확인 중...');
+        // 3?�계: 쿼리�??�확??(?�진�??�일??방식)
+        debugPrint('  - 3?�계: 쿼리�??�확??�?..');
         final querySnapshot = await col
             .orderBy('timestamp', descending: true)
             .limit(1)
             .get();
             
         if (querySnapshot.docs.isNotEmpty) {
-          debugPrint('✅ 쿼리 확인 성공 - 쿼리로도 문서를 찾을 수 있습니다!');
-          debugPrint('  - 쿼리 결과 문서 수: ${querySnapshot.docs.length}');
+          debugPrint('??쿼리 ?�인 ?�공 - 쿼리로도 문서�?찾을 ???�습?�다!');
+          debugPrint('  - 쿼리 결과 문서 ?? ${querySnapshot.docs.length}');
         } else {
-          debugPrint('⚠️ 쿼리 확인 실패 - 쿼리로 문서를 찾을 수 없습니다.');
+          debugPrint('?�️ 쿼리 ?�인 ?�패 - 쿼리�?문서�?찾을 ???�습?�다.');
         }
         
       } else {
-        debugPrint('❌ 저장 확인 실패 - 문서가 존재하지 않습니다!');
-        throw Exception('문서 저장 후 확인 실패');
+        debugPrint('???�???�인 ?�패 - 문서가 존재?��? ?�습?�다!');
+        throw Exception('문서 ?�?????�인 ?�패');
       }
       
     } catch (e) {
-      debugPrint('❌ Firebase 저장 실패: $e');
-      debugPrint('  - 오류 타입: ${e.runtimeType}');
-      debugPrint('  - 오류 메시지: ${e.toString()}');
+      debugPrint('??Firebase ?�???�패: $e');
+      debugPrint('  - ?�류 ?�?? ${e.runtimeType}');
+      debugPrint('  - ?�류 메시지: ${e.toString()}');
       
-      // 구체적인 오류 분석
+      // 구체?�인 ?�류 분석
       if (e.toString().contains('permission-denied')) {
-        debugPrint('🚨 권한 오류: Firestore 보안 규칙을 확인하세요!');
-        debugPrint('   Firebase Console → Firestore Database → 규칙');
-        debugPrint('   현재 규칙: allow read, write: if true;');
+        debugPrint('?�� 권한 ?�류: Firestore 보안 규칙???�인?�세??');
+        debugPrint('   Firebase Console ??Firestore Database ??규칙');
+        debugPrint('   ?�재 규칙: allow read, write: if true;');
       } else if (e.toString().contains('network') || e.toString().contains('transport')) {
-        debugPrint('🌐 네트워크 오류: 인터넷 연결을 확인하세요!');
-        debugPrint('   WebChannelConnection 오류 - 네트워크 연결 문제');
-        // 네트워크 재연결 시도
+        debugPrint('?�� ?�트?�크 ?�류: ?�터???�결???�인?�세??');
+        debugPrint('   WebChannelConnection ?�류 - ?�트?�크 ?�결 문제');
+        // ?�트?�크 ?�연�??�도
         try {
           await _fs.enableNetwork();
-          debugPrint('🔄 네트워크 재연결 시도 중...');
+          debugPrint('?�� ?�트?�크 ?�연�??�도 �?..');
         } catch (retryError) {
-          debugPrint('❌ 네트워크 재연결 실패: $retryError');
+          debugPrint('???�트?�크 ?�연�??�패: $retryError');
         }
       } else if (e.toString().contains('quota')) {
-        debugPrint('📊 할당량 초과: Firebase 할당량을 확인하세요!');
+        debugPrint('?�� ?�당??초과: Firebase ?�당?�을 ?�인?�세??');
       } else if (e.toString().contains('unavailable')) {
-        debugPrint('🔧 서비스 불가: Firebase 서비스 상태를 확인하세요!');
+        debugPrint('?�� ?�비??불�?: Firebase ?�비???�태�??�인?�세??');
       } else if (e.toString().contains('timeout')) {
-        debugPrint('⏰ 타임아웃: 요청 시간이 초과되었습니다!');
+        debugPrint('???�?�아?? ?�청 ?�간??초과?�었?�니??');
       }
       
       rethrow;
     }
   }
 
-  /// 상세 조사 데이터 조회 (문화유산별 구조) - 최적화
+  /// ?�세 조사 ?�이??조회 (문화?�산�?구조) - 최적??
   Future<QuerySnapshot<Map<String, dynamic>>> getDetailSurveys(String heritageId) async {
     try {
-      // 캐시 우선 조회로 성능 향상
+      // 캐시 ?�선 조회�??�능 ?�상
       return await _fs
           .collection('heritages')
           .doc(heritageId)
@@ -364,7 +364,7 @@ class FirebaseService {
           .limit(1)
           .get(const GetOptions(source: Source.cache));
     } catch (e) {
-      // 캐시 실패시 서버에서 조회
+      // 캐시 ?�패???�버?�서 조회
       return await _fs
           .collection('heritages')
           .doc(heritageId)
@@ -375,19 +375,19 @@ class FirebaseService {
     }
   }
 
-  /// 섹션 폼 데이터 저장
+  /// ?�션 ???�이???�??
   Future<void> saveSectionForm({
     required String heritageId,
     required String sectionType,
     required dynamic formData,
   }) async {
     try {
-      print('🚨 섹션 폼 저장 시작!');
-      debugPrint('🚨 섹션 폼 저장 시작!');
+      print('?�� ?�션 ???�???�작!');
+      debugPrint('?�� ?�션 ???�???�작!');
       
-      // Firebase 연결 상태 확인
+      // Firebase ?�결 ?�태 ?�인
       await _fs.enableNetwork();
-      print('✅ Firestore 네트워크 연결 확인됨');
+      print('Firestore network connection verified.');
       
       final col = _fs
           .collection('heritages')
@@ -395,17 +395,17 @@ class FirebaseService {
           .collection('section_forms')
           .doc(sectionType);
       
-      debugPrint('  - 컬렉션 경로: heritages/$heritageId/section_forms/$sectionType');
+      debugPrint('  - 컬렉??경로: heritages/$heritageId/section_forms/$sectionType');
       debugPrint('  - HeritageId: $heritageId');
       debugPrint('  - SectionType: $sectionType');
       
-      // formData를 Map으로 변환
+      // formData�?Map?�로 변??
       Map<String, dynamic> formDataMap;
       if (formData is SectionFormData) {
         formDataMap = formData.toMap();
-        debugPrint('  - SectionFormData 변환 완료');
+        debugPrint('  - SectionFormData 변???�료');
       } else {
-        debugPrint('  - formData 타입: ${formData.runtimeType}');
+        debugPrint('  - formData ?�?? ${formData.runtimeType}');
         formDataMap = formData.toMap();
       }
       
@@ -417,48 +417,48 @@ class FirebaseService {
         'version': 1,
       };
       
-      debugPrint('  - 저장할 데이터 키들: ${dataToSave.keys.toList()}');
-      debugPrint('  - 제목: ${dataToSave['title']}');
-      debugPrint('  - 내용 길이: ${dataToSave['content']?.toString().length ?? 0}');
+      debugPrint('  - ?�?�할 ?�이???�들: ${dataToSave.keys.toList()}');
+      debugPrint('  - ?�목: ${dataToSave['title']}');
+      debugPrint('  - ?�용 길이: ${dataToSave['content']?.toString().length ?? 0}');
       
-      // 데이터 저장
+      // ?�이???�??
       final docRef = await col.collection('items').add(dataToSave);
       final docId = docRef.id;
       
-      debugPrint('✅ 섹션 폼 저장 완료!');
-      debugPrint('  - 저장된 문서 ID: $docId');
+      debugPrint('???�션 ???�???�료!');
+      debugPrint('  - ?�?�된 문서 ID: $docId');
       
-      // 저장 확인
+      // ?�???�인
       final savedDoc = await col.collection('items').doc(docId).get();
       if (savedDoc.exists) {
-        debugPrint('✅ 저장 확인 성공 - 문서가 실제로 존재합니다!');
-        debugPrint('  - 문서 데이터 키들: ${savedDoc.data()?.keys.toList()}');
+        debugPrint('???�???�인 ?�공 - 문서가 ?�제�?존재?�니??');
+        debugPrint('  - 문서 ?�이???�들: ${savedDoc.data()?.keys.toList()}');
       } else {
-        debugPrint('❌ 저장 확인 실패 - 문서가 존재하지 않습니다!');
-        throw Exception('문서 저장 후 확인 실패');
+        debugPrint('???�???�인 ?�패 - 문서가 존재?��? ?�습?�다!');
+        throw Exception('문서 ?�?????�인 ?�패');
       }
       
     } catch (e) {
-      debugPrint('❌ 섹션 폼 저장 실패: $e');
-      debugPrint('  - 오류 타입: ${e.runtimeType}');
-      debugPrint('  - 오류 메시지: ${e.toString()}');
+      debugPrint('???�션 ???�???�패: $e');
+      debugPrint('  - ?�류 ?�?? ${e.runtimeType}');
+      debugPrint('  - ?�류 메시지: ${e.toString()}');
       
-      // 구체적인 오류 분석
+      // 구체?�인 ?�류 분석
       if (e.toString().contains('permission-denied')) {
-        debugPrint('🚨 권한 오류: Firestore 보안 규칙을 확인하세요!');
+        debugPrint('?�� 권한 ?�류: Firestore 보안 규칙???�인?�세??');
       } else if (e.toString().contains('network') || e.toString().contains('transport')) {
-        debugPrint('🌐 네트워크 오류: 인터넷 연결을 확인하세요!');
+        debugPrint('?�� ?�트?�크 ?�류: ?�터???�결???�인?�세??');
       } else if (e.toString().contains('quota')) {
-        debugPrint('📊 할당량 초과: Firebase 할당량을 확인하세요!');
+        debugPrint('?�� ?�당??초과: Firebase ?�당?�을 ?�인?�세??');
       } else if (e.toString().contains('unavailable')) {
-        debugPrint('🔧 서비스 불가: Firebase 서비스 상태를 확인하세요!');
+        debugPrint('?�� ?�비??불�?: Firebase ?�비???�태�??�인?�세??');
       }
       
       rethrow;
     }
   }
 
-  /// 섹션 폼 데이터 스트림 조회
+  /// ?�션 ???�이???�트�?조회
   Stream<QuerySnapshot<Map<String, dynamic>>> getSectionFormsStream(
     String heritageId,
     String sectionType,
@@ -473,7 +473,7 @@ class FirebaseService {
         .snapshots();
   }
 
-  /// 섹션 폼 데이터 삭제
+  /// ?�션 ???�이????��
   Future<void> deleteSectionForm(
     String heritageId,
     String sectionType,
@@ -489,48 +489,48 @@ class FirebaseService {
           .doc(docId)
           .delete();
       
-      debugPrint('✅ 섹션 폼 삭제 완료!');
+      debugPrint('???�션 ????�� ?�료!');
     } catch (e) {
-      debugPrint('❌ 섹션 폼 삭제 실패: $e');
+      debugPrint('???�션 ????�� ?�패: $e');
       rethrow;
     }
   }
 
-  /// Firebase 연결 테스트
+  /// Firebase ?�결 ?�스??
   Future<bool> testFirebaseConnection() async {
     try {
-      debugPrint('🧪 Firebase 연결 테스트 시작...');
-      debugPrint('  - Firestore 인스턴스: ${_fs.app.name}');
-      debugPrint('  - 프로젝트 ID: ${_fs.app.options.projectId}');
+      debugPrint('?�� Firebase ?�결 ?�스???�작...');
+      debugPrint('  - Firestore ?�스?�스: ${_fs.app.name}');
+      debugPrint('  - ?�로?�트 ID: ${_fs.app.options.projectId}');
       
-      // 1. Firestore 연결 테스트
+      // 1. Firestore ?�결 ?�스??
       final testCol = _fs.collection('_test_connection');
       final testDoc = testCol.doc('test_${DateTime.now().millisecondsSinceEpoch}');
       
-      debugPrint('  - 테스트 컬렉션: _test_connection');
-      debugPrint('  - 테스트 문서 ID: ${testDoc.id}');
+      debugPrint('  - ?�스??컬렉?? _test_connection');
+      debugPrint('  - ?�스??문서 ID: ${testDoc.id}');
       
       final testData = {
         'test': true,
         'timestamp': DateTime.now().toIso8601String(),
-        'message': 'Firebase 연결 테스트 성공!',
+        'message': 'Firebase ?�결 ?�스???�공!',
         'heritageId': 'test_heritage',
-        'heritageName': '테스트 문화유산',
+        'heritageName': '?�스??문화?�산',
       };
       
-      debugPrint('  - 저장할 테스트 데이터: $testData');
+      debugPrint('  - ?�?�할 ?�스???�이?? $testData');
       
       await testDoc.set(testData);
-      debugPrint('✅ Firestore 쓰기 테스트 성공');
+      debugPrint('??Firestore ?�기 ?�스???�공');
       
-      // 2. 읽기 테스트
+      // 2. ?�기 ?�스??
       final snapshot = await testDoc.get();
       if (snapshot.exists) {
-        debugPrint('✅ Firestore 읽기 테스트 성공');
-        debugPrint('  - 테스트 데이터: ${snapshot.data()}');
+        debugPrint('??Firestore ?�기 ?�스???�공');
+        debugPrint('  - ?�스???�이?? ${snapshot.data()}');
         
-        // 3. 실제 detail_surveys 컬렉션 테스트 (문화유산별 구조)
-        debugPrint('  - detail_surveys 컬렉션 테스트 시작...');
+        // 3. ?�제 detail_surveys 컬렉???�스??(문화?�산�?구조)
+        debugPrint('  - detail_surveys 컬렉???�스???�작...');
         final detailCol = _fs
             .collection('heritages')
             .doc('test_heritage')
@@ -539,70 +539,70 @@ class FirebaseService {
         
         final detailData = {
           'heritageId': 'test_heritage',
-          'heritageName': '테스트 문화유산',
-          'inspectionResult': '테스트 점검 결과',
+          'heritageName': '?�스??문화?�산',
+          'inspectionResult': '?�스???��? 결과',
           'section11': {
-            'foundation': '테스트 기단부',
-            'wall': '테스트 축부',
-            'roof': '테스트 지붕부',
+            'foundation': '?�스??기단부',
+            'wall': '?�스??축�?',
+            'roof': '?�스??지붕�?',
           },
           'timestamp': DateTime.now().toIso8601String(),
         };
         
         await detailDoc.set(detailData);
-        debugPrint('✅ detail_surveys 컬렉션 쓰기 테스트 성공');
+        debugPrint('??detail_surveys 컬렉???�기 ?�스???�공');
         
         final detailSnapshot = await detailDoc.get();
         if (detailSnapshot.exists) {
-          debugPrint('✅ detail_surveys 컬렉션 읽기 테스트 성공');
-          debugPrint('  - 저장된 데이터: ${detailSnapshot.data()}');
+          debugPrint('??detail_surveys 컬렉???�기 ?�스???�공');
+          debugPrint('  - ?�?�된 ?�이?? ${detailSnapshot.data()}');
         } else {
-          debugPrint('❌ detail_surveys 컬렉션 읽기 테스트 실패');
+          debugPrint('??detail_surveys 컬렉???�기 ?�스???�패');
           return false;
         }
         
-        // 테스트 데이터 정리
+        // ?�스???�이???�리
         await detailDoc.delete();
-        debugPrint('✅ detail_surveys 테스트 데이터 정리 완료');
+        debugPrint('??detail_surveys ?�스???�이???�리 ?�료');
         
       } else {
-        debugPrint('❌ Firestore 읽기 테스트 실패 - 문서가 존재하지 않음');
+        debugPrint('??Firestore ?�기 ?�스???�패 - 문서가 존재?��? ?�음');
         return false;
       }
       
-      // 4. 테스트 데이터 삭제
+      // 4. ?�스???�이????��
       await testDoc.delete();
-      debugPrint('✅ 테스트 데이터 정리 완료');
+      debugPrint('???�스???�이???�리 ?�료');
       
-      debugPrint('🎉 Firebase 연결 테스트 완전 성공!');
+      debugPrint('?�� Firebase ?�결 ?�스???�전 ?�공!');
       return true;
       
     } catch (e) {
-      debugPrint('❌ Firebase 연결 테스트 실패: $e');
-      debugPrint('  - 오류 타입: ${e.runtimeType}');
-      debugPrint('  - 오류 메시지: ${e.toString()}');
+      debugPrint('??Firebase ?�결 ?�스???�패: $e');
+      debugPrint('  - ?�류 ?�?? ${e.runtimeType}');
+      debugPrint('  - ?�류 메시지: ${e.toString()}');
       
-      // 구체적인 오류 분석
+      // 구체?�인 ?�류 분석
       if (e.toString().contains('permission-denied')) {
-        debugPrint('🚨 권한 오류: Firestore 보안 규칙을 확인하세요!');
+        debugPrint('?�� 권한 ?�류: Firestore 보안 규칙???�인?�세??');
       } else if (e.toString().contains('network')) {
-        debugPrint('🌐 네트워크 오류: 인터넷 연결을 확인하세요!');
+        debugPrint('?�� ?�트?�크 ?�류: ?�터???�결???�인?�세??');
       } else if (e.toString().contains('quota')) {
-        debugPrint('📊 할당량 초과: Firebase 할당량을 확인하세요!');
+        debugPrint('?�� ?�당??초과: Firebase ?�당?�을 ?�인?�세??');
       }
       
       return false;
     }
   }
 
-  /// 사용자 추가 국가유산 생성
+  /// ?�용??추�? �???�산 ?�성
   Future<String> addCustomHeritage({
     required String kindCode,
     required String kindName,
     required String name,
     required String sojaeji,
     required String addr,
-    // 기본 개요(선택)
+    // 기본 개요(?�택)
     String? asdt,
     String? owner,
     String? admin,
@@ -619,7 +619,7 @@ class FirebaseService {
       'name': name,
       'sojaeji': sojaeji,
       'addr': addr,
-      // 기본 개요 호환 키
+      // 기본 개요 ?�환 ??
       'ccmaName': kindName,
       'ccbaAsdt': asdt,
       'ccbaPoss': owner,
@@ -632,7 +632,7 @@ class FirebaseService {
     return id;
   }
 
-  /// 사용자 추가 국가유산 수정
+  /// ?�용??추�? �???�산 ?�정
   Future<void> updateCustomHeritage({
     required String docId,
     required String kindCode,
@@ -672,7 +672,7 @@ class FirebaseService {
     await _fs.collection('custom_heritages').doc(docId).update(payload);
   }
 
-  /// 사용자 추가 국가유산 스트림
+  /// ?�용??추�? �???�산 ?�트�?
   Stream<QuerySnapshot<Map<String, dynamic>>> customHeritagesStream() {
     return _fs
         .collection('custom_heritages')
@@ -680,14 +680,14 @@ class FirebaseService {
         .snapshots();
   }
 
-  /// 사용자 추가 국가유산 삭제
+  /// ?�용??추�? �???�산 ??��
   Future<void> deleteCustomHeritage(String id) async {
     await _fs.collection('custom_heritages').doc(id).delete();
   }
 
 
-  /// 전년도 손상부 조사 사진 로드
-  /// 부재명, 방향, 번호, 위치로 검색하여 가장 최근 전년도 데이터 반환
+  /// ?�년???�상부 조사 ?�진 로드
+  /// 부?�명, 방향, 번호, ?�치�?검?�하??가??최근 ?�년???�이??반환
   Future<String?> fetchPreviousYearPhoto({
     required String heritageId,
     String? location,
@@ -697,16 +697,16 @@ class FirebaseService {
     String? position,
   }) async {
     try {
-      // 현재 년도와 전년도 계산
+      // ?�재 ?�도?� ?�년??계산
       final now = DateTime.now();
       final currentYear = now.year;
       final lastYear = currentYear - 1;
 
-      // 전년도 시작/종료 시간
+      // ?�년???�작/종료 ?�간
       final lastYearStart = DateTime(lastYear, 1, 1);
       final lastYearEnd = DateTime(lastYear, 12, 31, 23, 59, 59);
 
-      // 손상부 조사 컬렉션 쿼리
+      // ?�상부 조사 컬렉??쿼리
       var query = _fs
           .collection('heritages')
           .doc(heritageId)
@@ -714,7 +714,7 @@ class FirebaseService {
           .where('timestamp', isGreaterThanOrEqualTo: lastYearStart.toIso8601String())
           .where('timestamp', isLessThanOrEqualTo: lastYearEnd.toIso8601String());
 
-      // location 필드로 검색 (전체 위치 정보 포함)
+      // location ?�드�?검??(?�체 ?�치 ?�보 ?�함)
       if (location != null && location.isNotEmpty) {
         query = query.where('location', isEqualTo: location);
       }
@@ -725,7 +725,7 @@ class FirebaseService {
           .get();
 
       if (snapshot.docs.isEmpty) {
-        debugPrint('🔍 전년도 조사 사진 없음 (heritageId: $heritageId, location: $location)');
+        debugPrint('?�� ?�년??조사 ?�진 ?�음 (heritageId: $heritageId, location: $location)');
         return null;
       }
 
@@ -734,21 +734,21 @@ class FirebaseService {
       final imageUrl = data['imageUrl'] as String?;
 
       if (imageUrl != null && imageUrl.isNotEmpty) {
-        debugPrint('✅ 전년도 조사 사진 로드 성공: $imageUrl');
+        debugPrint('???�년??조사 ?�진 로드 ?�공: $imageUrl');
         return imageUrl;
       }
 
       return null;
     } catch (e) {
-      debugPrint('❌ 전년도 사진 로드 실패: $e');
+      debugPrint('???�년???�진 로드 ?�패: $e');
       return null;
     }
   }
 
-  /// 연도별 데이터 저장
+  /// ?�도�??�이???�??
   Future<void> saveYearData(String heritageId, String year, Map<String, dynamic> data) async {
     try {
-      debugPrint('📅 연도별 데이터 저장 시작: $heritageId, $year');
+      debugPrint('?�� ?�도�??�이???�???�작: $heritageId, $year');
       
       final docRef = _fs.collection('heritages').doc(heritageId).collection('yearly_data').doc(year);
       
@@ -760,39 +760,39 @@ class FirebaseService {
         'createdAt': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
       
-      debugPrint('✅ 연도별 데이터 저장 완료: $year');
+      debugPrint('???�도�??�이???�???�료: $year');
     } catch (e) {
-      debugPrint('❌ 연도별 데이터 저장 실패: $e');
+      debugPrint('???�도�??�이???�???�패: $e');
       rethrow;
     }
   }
 
-  /// 연도별 데이터 불러오기
+  /// ?�도�??�이??불러?�기
   Future<Map<String, dynamic>?> getYearData(String heritageId, String year) async {
     try {
-      debugPrint('📅 연도별 데이터 불러오기 시작: $heritageId, $year');
+      debugPrint('?�� ?�도�??�이??불러?�기 ?�작: $heritageId, $year');
       
       final docRef = _fs.collection('heritages').doc(heritageId).collection('yearly_data').doc(year);
       final doc = await docRef.get();
       
       if (doc.exists) {
         final data = doc.data() as Map<String, dynamic>;
-        debugPrint('✅ 연도별 데이터 불러오기 완료: $year');
+        debugPrint('???�도�??�이??불러?�기 ?�료: $year');
         return data;
       } else {
-        debugPrint('⚠️ 연도별 데이터 없음: $year');
+        debugPrint('?�️ ?�도�??�이???�음: $year');
         return null;
       }
     } catch (e) {
-      debugPrint('❌ 연도별 데이터 불러오기 실패: $e');
+      debugPrint('???�도�??�이??불러?�기 ?�패: $e');
       rethrow;
     }
   }
 
-  /// 연도별 데이터 목록 조회
+  /// ?�도�??�이??목록 조회
   Future<List<String>> getYearList(String heritageId) async {
     try {
-      debugPrint('📅 연도별 데이터 목록 조회 시작: $heritageId');
+      debugPrint('?�� ?�도�??�이??목록 조회 ?�작: $heritageId');
       
       final querySnapshot = await _fs
           .collection('heritages')
@@ -802,15 +802,15 @@ class FirebaseService {
           .get();
       
       final years = querySnapshot.docs.map((doc) => doc.id).toList();
-      debugPrint('✅ 연도별 데이터 목록 조회 완료: $years');
+      debugPrint('???�도�??�이??목록 조회 ?�료: $years');
       return years;
     } catch (e) {
-      debugPrint('❌ 연도별 데이터 목록 조회 실패: $e');
+      debugPrint('???�도�??�이??목록 조회 ?�패: $e');
       return [];
     }
   }
 
-  /// 메타 정보 저장 (조사 일자, 조사 기관, 조사자)
+  /// 메�? ?�보 ?�??(조사 ?�자, 조사 기�?, 조사??
   Future<void> saveMetaInfo({
     required String heritageId,
     required String heritageName,
@@ -819,7 +819,7 @@ class FirebaseService {
     required String investigator,
   }) async {
     try {
-      debugPrint('📋 메타 정보 저장 시작: $heritageId');
+      debugPrint('?�� 메�? ?�보 ?�???�작: $heritageId');
       
       await _fs.collection('heritages').doc(heritageId).set({
         'metaInfo': {
@@ -832,42 +832,42 @@ class FirebaseService {
         'updatedAt': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
       
-      debugPrint('✅ 메타 정보 저장 완료');
+      debugPrint('??메�? ?�보 ?�???�료');
     } catch (e) {
-      debugPrint('❌ 메타 정보 저장 실패: $e');
+      debugPrint('??메�? ?�보 ?�???�패: $e');
       rethrow;
     }
   }
 
-  /// 메타 정보 불러오기
+  /// 메�? ?�보 불러?�기
   Future<Map<String, dynamic>?> getMetaInfo(String heritageId) async {
     try {
-      debugPrint('📋 메타 정보 불러오기 시작: $heritageId');
+      debugPrint('?�� 메�? ?�보 불러?�기 ?�작: $heritageId');
       
       final doc = await _fs.collection('heritages').doc(heritageId).get();
       
       if (doc.exists && doc.data() != null) {
         final data = doc.data()!;
         final metaInfo = data['metaInfo'] as Map<String, dynamic>?;
-        debugPrint('✅ 메타 정보 불러오기 완료');
+        debugPrint('??메�? ?�보 불러?�기 ?�료');
         return metaInfo;
       } else {
-        debugPrint('⚠️ 메타 정보 없음');
+        debugPrint('?�️ 메�? ?�보 ?�음');
         return null;
       }
     } catch (e) {
-      debugPrint('❌ 메타 정보 불러오기 실패: $e');
+      debugPrint('??메�? ?�보 불러?�기 ?�패: $e');
       rethrow;
     }
   }
 
-  /// 손상부 조사 데이터 저장
+  /// ?�상부 조사 ?�이???�??
   Future<String> saveDamageSurvey({
     required String heritageId,
     required Map<String, dynamic> data,
   }) async {
     try {
-      debugPrint('🔍 손상부 조사 데이터 저장 시작: $heritageId');
+      debugPrint('?�� ?�상부 조사 ?�이???�???�작: $heritageId');
       
       final docRef = _fs.collection('heritages').doc(heritageId).collection('damage_surveys').doc();
       
@@ -878,22 +878,22 @@ class FirebaseService {
         'updatedAt': FieldValue.serverTimestamp(),
       });
       
-      debugPrint('✅ 손상부 조사 데이터 저장 완료: ${docRef.id}');
+      debugPrint('???�상부 조사 ?�이???�???�료: ${docRef.id}');
       return docRef.id;
     } catch (e) {
-      debugPrint('❌ 손상부 조사 데이터 저장 실패: $e');
+      debugPrint('???�상부 조사 ?�이???�???�패: $e');
       rethrow;
     }
   }
 
-  /// 손상부 조사 데이터 업데이트
+  /// ?�상부 조사 ?�이???�데?�트
   Future<void> updateDamageSurvey({
     required String heritageId,
     required String docId,
     required Map<String, dynamic> data,
   }) async {
     try {
-      debugPrint('🔍 손상부 조사 데이터 업데이트 시작: $heritageId/$docId');
+      debugPrint('?�� ?�상부 조사 ?�이???�데?�트 ?�작: $heritageId/$docId');
       
       final docRef = _fs.collection('heritages').doc(heritageId).collection('damage_surveys').doc(docId);
       
@@ -902,14 +902,14 @@ class FirebaseService {
         'updatedAt': FieldValue.serverTimestamp(),
       });
       
-      debugPrint('✅ 손상부 조사 데이터 업데이트 완료: $docId');
+      debugPrint('???�상부 조사 ?�이???�데?�트 ?�료: $docId');
     } catch (e) {
-      debugPrint('❌ 손상부 조사 데이터 업데이트 실패: $e');
+      debugPrint('???�상부 조사 ?�이???�데?�트 ?�패: $e');
       rethrow;
     }
   }
 
-  /// 조사자 의견 섹션 수정 이력 저장
+  /// 조사???�견 ?�션 ?�정 ?�력 ?�??
   Future<void> saveEditHistory({
     required String heritageId,
     required String sectionType, // 'inspectionResult', 'preservationItems', 'management'
@@ -917,7 +917,7 @@ class FirebaseService {
     required List<String> changedFields,
   }) async {
     try {
-      debugPrint('📝 수정 이력 저장 시작: $heritageId/$sectionType');
+      debugPrint('?�� ?�정 ?�력 ?�???�작: $heritageId/$sectionType');
       
       final col = _fs
           .collection('heritages')
@@ -932,14 +932,14 @@ class FirebaseService {
         'createdAt': DateTime.now().toIso8601String(),
       });
       
-      debugPrint('✅ 수정 이력 저장 완료');
+      debugPrint('???�정 ?�력 ?�???�료');
     } catch (e) {
-      debugPrint('❌ 수정 이력 저장 실패: $e');
+      debugPrint('???�정 ?�력 ?�???�패: $e');
       rethrow;
     }
   }
 
-  /// 조사자 의견 섹션 수정 이력 조회
+  /// 조사???�견 ?�션 ?�정 ?�력 조회
   Stream<QuerySnapshot<Map<String, dynamic>>> editHistoryStream(String heritageId) {
     return _fs
         .collection('heritages')
@@ -950,7 +950,7 @@ class FirebaseService {
         .snapshots();
   }
 
-  /// 조사자 의견 섹션 데이터 저장 (수정 이력 포함)
+  /// 조사???�견 ?�션 ?�이???�??(?�정 ?�력 ?�함)
   Future<void> saveInvestigatorOpinionSection({
     required String heritageId,
     required String sectionType,
@@ -959,7 +959,7 @@ class FirebaseService {
     List<String>? changedFields,
   }) async {
     try {
-      debugPrint('💾 조사자 의견 섹션 저장 시작: $heritageId/$sectionType');
+      debugPrint('?�� 조사???�견 ?�션 ?�???�작: $heritageId/$sectionType');
       
       final docRef = _fs
           .collection('heritages')
@@ -970,10 +970,10 @@ class FirebaseService {
       await docRef.set({
         ...data,
         'updatedAt': FieldValue.serverTimestamp(),
-        'lastEditor': editor ?? '현재 사용자',
+        'lastEditor': editor ?? 'current-user',
       }, SetOptions(merge: true));
       
-      // 수정 이력 저장
+      // ?�정 ?�력 ?�??
       if (editor != null && changedFields != null && changedFields.isNotEmpty) {
         await saveEditHistory(
           heritageId: heritageId,
@@ -983,20 +983,20 @@ class FirebaseService {
         );
       }
       
-      debugPrint('✅ 조사자 의견 섹션 저장 완료');
+      debugPrint('??조사???�견 ?�션 ?�???�료');
     } catch (e) {
-      debugPrint('❌ 조사자 의견 섹션 저장 실패: $e');
+      debugPrint('??조사???�견 ?�션 ?�???�패: $e');
       rethrow;
     }
   }
 
-  /// 손상 평가 요약 저장
+  /// ?�상 ?��? ?�약 ?�??
   Future<void> saveDamageAssessmentSummary({
     required String heritageId,
     required Map<String, dynamic> damageSummary,
   }) async {
     try {
-      debugPrint('💾 손상 평가 요약 저장 시작: $heritageId');
+      debugPrint('?�� ?�상 ?��? ?�약 ?�???�작: $heritageId');
       
       final docRef = _fs
           .collection('heritages')
@@ -1010,19 +1010,19 @@ class FirebaseService {
         'createdAt': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
       
-      debugPrint('✅ 손상 평가 요약 저장 완료');
+      debugPrint('???�상 ?��? ?�약 ?�???�료');
     } catch (e) {
-      debugPrint('❌ 손상 평가 요약 저장 실패: $e');
+      debugPrint('???�상 ?��? ?�약 ?�???�패: $e');
       rethrow;
     }
   }
 
-  /// 손상 평가 요약 조회
+  /// ?�상 ?��? ?�약 조회
   Future<Map<String, dynamic>?> getDamageAssessmentSummary({
     required String heritageId,
   }) async {
     try {
-      debugPrint('📖 손상 평가 요약 조회 시작: $heritageId');
+      debugPrint('?�� ?�상 ?��? ?�약 조회 ?�작: $heritageId');
       
       final doc = await _fs
           .collection('heritages')
@@ -1032,20 +1032,20 @@ class FirebaseService {
           .get();
       
       if (!doc.exists) {
-        debugPrint('⚠️ 손상 평가 요약 데이터 없음');
+        debugPrint('?�️ ?�상 ?��? ?�약 ?�이???�음');
         return null;
       }
       
       final data = doc.data();
-      debugPrint('✅ 손상 평가 요약 조회 완료');
+      debugPrint('???�상 ?��? ?�약 조회 ?�료');
       return data;
     } catch (e) {
-      debugPrint('❌ 손상 평가 요약 조회 실패: $e');
+      debugPrint('???�상 ?��? ?�약 조회 ?�패: $e');
       rethrow;
     }
   }
 
-  /// 손상 평가 요약 스트림 (실시간 업데이트)
+  /// ?�상 ?��? ?�약 ?�트�?(?�시�??�데?�트)
   Stream<DocumentSnapshot<Map<String, dynamic>>> damageAssessmentSummaryStream(
     String heritageId,
   ) {
@@ -1057,7 +1057,7 @@ class FirebaseService {
         .snapshots();
   }
 
-  /// 조사자 의견 섹션 데이터 조회
+  /// 조사???�견 ?�션 ?�이??조회
   Future<Map<String, dynamic>?> getInvestigatorOpinionSection({
     required String heritageId,
     required String sectionType,
@@ -1075,7 +1075,7 @@ class FirebaseService {
       }
       return null;
     } catch (e) {
-      debugPrint('❌ 조사자 의견 섹션 조회 실패: $e');
+      debugPrint('??조사???�견 ?�션 조회 ?�패: $e');
       return null;
     }
   }

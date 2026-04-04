@@ -63,7 +63,7 @@ class PhotoLookupService {
       final prevYear = (currentYear - 1).toString();
       
       final query = _firestore
-          .collection('heritage_assets')
+          .collection('heritages')
           .doc(assetId)
           .collection('photos')
           .where('year', isEqualTo: prevYear)
@@ -110,7 +110,7 @@ class PhotoLookupService {
 
     try {
       final snapshot = await _firestore
-          .collection('heritage_assets')
+          .collection('heritages')
           .doc(assetId)
           .collection('photos')
           .where('year', isEqualTo: year)
@@ -152,7 +152,7 @@ class PhotoLookupService {
 
     try {
       final docRef = await _firestore
-          .collection('heritage_assets')
+          .collection('heritages')
           .doc(assetId)
           .collection('photos')
           .add({

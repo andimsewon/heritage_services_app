@@ -2,8 +2,8 @@
 // 추후 실제 API 연동 시 이 부분만 바꿔끼우면 됨.
 class AuthService {
   // 데모용 계정
-  static const _demoId = 'admin';
-  static const _demoPw = '1234';
+  static const _demoId = 'admin@heritage.local';
+  static const _demoPw = 'admin123!';
 
   /// 비동기 흉내만 내는 로그인 함수
   static Future<bool> login(String id, String pw) async {

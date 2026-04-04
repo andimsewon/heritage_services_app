@@ -1,69 +1,59 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
+  <base href="/" />
 
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
+  <meta charset="UTF-8" />
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
+  <meta
+    name="description"
+    content="문화유산 모니터링 웹 애플리케이션"
+  />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src *; img-src * data: blob:; media-src * data: blob:; connect-src *; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; font-src * data:; script-src-elem * 'unsafe-inline' 'unsafe-eval';"
+  />
+  <meta http-equiv="Cache-Control" content="public, max-age=31536000" />
+  <meta name="theme-color" content="#0071E3" />
 
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://www.gstatic.com" />
+  <link rel="dns-prefetch" href="https://firebasestorage.googleapis.com" />
 
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/">
-
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="국가유산 모니터링 시스템">
-
-  <!-- Performance optimization -->
-  <meta http-equiv="Cache-Control" content="public, max-age=31536000">
-  <meta name="theme-color" content="#0071E3">
-  
-  <!-- Preconnect for faster resource loading -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://www.gstatic.com">
-  <link rel="dns-prefetch" href="https://firebasestorage.googleapis.com">
-
-  <!-- 웹에서 파일 업로드를 위한 추가 메타 태그 -->
-  <!-- ✅ 뷰포트 설정 (CanvasKit 렌더러용) -->
-  <meta name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy"
-    content="default-src *; img-src * data: blob:; media-src * data: blob:; connect-src *; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; font-src * data:; script-src-elem * 'unsafe-inline' 'unsafe-eval';">
-
-  <!-- 시스템 폰트 사용으로 폰트 로딩 오류 방지 -->
-    <style>
-    html, body {
+  <style>
+    html,
+    body {
       height: 100%;
       margin: 0;
       padding: 0;
-      background-color: #FFFFFF;
+      background-color: #ffffff;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        'SF Pro Display',
+        'SF Pro Text',
+        'Segoe UI',
+        'Helvetica Neue',
+        Arial,
+        sans-serif;
       font-size: 16px;
       line-height: 1.47;
-      color: #1D1D1F;
+      color: #1d1d1f;
     }
-    
-    /* Performance optimizations */
+
     * {
       -webkit-tap-highlight-color: transparent;
-    }
-    
-    /* Smooth scrolling */
-    html {
-      scroll-behavior: smooth;
     }
 
     #flutter-container {
@@ -72,42 +62,35 @@
     }
   </style>
 
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="my_cross_app">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="my_cross_app" />
+  <link rel="apple-touch-icon" href="icons/Icon-192.png" />
   <link rel="icon" type="image/png" href="favicon.png" />
-
   <title>Heritage Services App</title>
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="manifest.json" />
 
-  <!-- Service Worker 비활성화 및 성능 최적화 -->
   <script defer>
-    // Service Worker 비활성화 (HTTP 환경 지원)
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(registrations => {
-        registrations.forEach(reg => reg.unregister().catch(() => {}));
-      }).catch(() => {});
+      navigator.serviceWorker
+        .getRegistrations()
+        .then((registrations) => {
+          registrations.forEach((registration) =>
+            registration.unregister().catch(() => {}),
+          );
+        })
+        .catch(() => {});
     }
 
-    // Flutter 설정 (CanvasKit 렌더러 사용)
     window.flutterConfiguration = {
       serviceWorkerVersion: null,
-      renderer: "canvaskit",
+      renderer: 'canvaskit',
     };
 
-    // 4. ✅ 기존 리사이즈 이벤트는 새로운 강력한 시스템으로 대체됨
-
-    // 반응형 크기 조정 (성능 최적화: throttling 적용)
     let resizeTimer;
     function handleResize() {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        const html = document.documentElement;
-        const body = document.body;
         const flutterContainer = document.getElementById('flutter-container');
         if (flutterContainer) {
           flutterContainer.style.width = '100%';
@@ -118,23 +101,21 @@
     }
 
     window.addEventListener('resize', handleResize, { passive: true });
-    window.addEventListener('orientationchange', handleResize, { passive: true });
+    window.addEventListener('orientationchange', handleResize, {
+      passive: true,
+    });
   </script>
 </head>
-
 <body>
-  <!-- ✅ CanvasKit 렌더러 설정 (flutter_bootstrap.js 로드 전에 실행) -->
   <script>
-    // 🔥 CanvasKit 렌더러 사용 - 더 안정적인 렌더링
     if (!window.flutterConfiguration) {
       window.flutterConfiguration = {};
     }
-    window.flutterConfiguration.renderer = "canvaskit";
-    window.flutterConfiguration.canvasKitBaseUrl = "https://unpkg.com/canvaskit-wasm@0.39.0/bin/";
-    console.log('🔒 Using CanvasKit renderer for better performance');
+    window.flutterConfiguration.renderer = 'canvaskit';
+    window.flutterConfiguration.canvasKitBaseUrl =
+      'https://unpkg.com/canvaskit-wasm@0.39.0/bin/';
+    console.log('Using CanvasKit renderer');
   </script>
-  <!-- ✅ CanvasKit 렌더러 명시적 지정 (더 안정적인 렌더링) -->
   <script src="flutter_bootstrap.js" data-renderer="canvaskit"></script>
 </body>
-
 </html>
