@@ -4,13 +4,13 @@
 
 **Applied computer vision · Cross-platform field-survey system**
 
-A Flutter application and FastAPI backend for heritage records, image-based damage detection, and collaborative survey management. The system connects a public heritage API, a PyTorch inference service, and Firebase-backed survey records.
+DETA / ResNet-50 detection for four types of damage in wooden heritage structures. Flutter for field surveys, FastAPI for inference, and Firebase for records.
 
 [Model card](./MODEL_CARD.md) · [Case study & contribution](https://andimsewon.github.io/heritage-monitoring-project.html) · [한국어 문서](./README_kor.md) · [Setup guide](./QUICKSTART.md) · [Deployment](./DOCKER_DEPLOYMENT.md)
 
 <img src="https://raw.githubusercontent.com/andimsewon/andimsewon.github.io/main/assets/heritage-monitoring-project/main.jpeg" width="760" alt="Heritage inspection project overview" />
 
-## What is implemented
+## Components
 
 | Capability | Implementation |
 | :--- | :--- |
